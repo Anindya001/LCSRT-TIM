@@ -1,0 +1,20 @@
+test_boot_grid (test_legacy.Tests.test_boot_grid) ... ok
+test_crossing (test_legacy.Tests.test_crossing) ... ok
+test_fit (test_legacy.Tests.test_fit) ... ok
+test_limits (test_legacy.Tests.test_limits) ... ok
+test_nonunique (test_legacy.Tests.test_nonunique) ... ok
+test_aicc (test_r8.R8Tests.test_aicc) ... ok
+test_boot_grid (test_r8.R8Tests.test_boot_grid) ... ok
+test_dataset (test_r8.R8Tests.test_dataset) ... ok
+test_delay_scaling (test_r8.R8Tests.test_delay_scaling) ... ok
+test_fitted_search (test_r8.R8Tests.test_fitted_search) ... ok
+test_positive_modes (test_r8.R8Tests.test_positive_modes) ... ok
+test_rom_eigenvalues_and_crossing (test_r8.R8Tests.test_rom_eigenvalues_and_crossing) ... ok
+test_serial_bounds (test_r8.R8Tests.test_serial_bounds) ... ok
+test_tone_and_grid (test_r8.R8Tests.test_tone_and_grid) ... ok
+test_whitening (test_r8.R8Tests.test_whitening) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.402s
+
+OK

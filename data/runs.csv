@@ -1,0 +1,203 @@
+run_id,medium,protocol,nominal_C,campaign,velocity_m_s,rpm,heating_s,available_n
+AIR-001,Air,LCSR,150.0,Base workbook,,,,1076
+AIR-002,Air,LCSR,150.0,Base workbook,,,,984
+AIR-003,Air,LCSR,150.0,Base workbook,,,,1076
+AIR-004,Air,LCSR,150.0,Base workbook,,,,1076
+AIR-005,Air,LCSR,150.0,Base workbook,,,,1076
+AIR-006,Air,LCSR,150.0,30Aug,,,,1076
+AIR-007,Air,LCSR,150.0,30Aug,,,,1076
+AIR-008,Air,LCSR,150.0,30Aug,,,,1076
+AIR-009,Air,LCSR,150.0,30Aug,,,,1076
+AIR-010,Air,LCSR,150.0,30Aug,,,,1076
+AIR-011,Air,LCSR,150.0,30Aug,,,,1076
+AIR-012,Air,LCSR,150.0,30Aug,,,,1076
+AIR-013,Air,LCSR,150.0,30Aug,,,,1076
+AIR-014,Air,LCSR,200.0,Base workbook,,,,1076
+AIR-015,Air,LCSR,200.0,Base workbook,,,,918
+AIR-016,Air,LCSR,200.0,Base workbook,,,,921
+AIR-017,Air,LCSR,200.0,Base workbook,,,,0
+AIR-018,Air,LCSR,250.0,Base workbook,,,,853
+AIR-019,Air,LCSR,250.0,Base workbook,,,,784
+AIR-020,Air,LCSR,250.0,Base workbook,,,,820
+AIR-021,Air,LCSR,300.0,Base workbook,,,,682
+AIR-022,Air,LCSR,300.0,Base workbook,,,,586
+AIR-023,Air,LCSR,300.0,Base workbook,,,,793
+AIR-024,Air,LCSR,300.0,30Aug,,,,1076
+AIR-025,Air,LCSR,300.0,30Aug,,,,837
+AIR-026,Air,LCSR,300.0,30Aug,,,,760
+AIR-027,Air,LCSR,300.0,30Aug,,,,992
+AIR-028,Air,LCSR,300.0,30Aug,,,,884
+AIR-029,Air,LCSR,300.0,30Aug,,,,700
+AIR-030,Air,LCSR,300.0,30Aug,,,,787
+AIR-031,Air,LCSR,300.0,30Aug,,,,802
+AIR-032,Air,LCSR,300.0,30Aug,,,,1004
+AIR-033,Air,LCSR,350.0,Base workbook,,,,848
+AIR-034,Air,LCSR,350.0,Base workbook,,,,851
+AIR-035,Air,LCSR,350.0,Base workbook,,,,488
+AIR-036,Air,LCSR,350.0,Base workbook,,,,865
+AIR-037,Air,LCSR,350.0,10Sep,,,,934
+AIR-038,Air,LCSR,350.0,10Sep,,,,1076
+AIR-039,Air,LCSR,350.0,10Sep,,,,741
+AIR-040,Air,LCSR,350.0,10Sep,,,,738
+AIR-041,Air,LCSR,350.0,10Sep,,,,707
+AIR-042,Air,LCSR,350.0,10Sep,,,,700
+AIR-043,Air,LCSR,350.0,10Sep,,,,721
+AIR-044,Air,LCSR,350.0,10Sep,,,,865
+AIR-045,Air,LCSR,350.0,10Sep,,,,627
+AIR-046,Air,LCSR,400.0,Base workbook,,,,610
+AIR-047,Air,LCSR,400.0,Base workbook,,,,690
+AIR-048,Air,LCSR,400.0,Base workbook,,,,754
+AIR-049,Air,LCSR,400.0,Base workbook,,,,710
+AIR-050,Air,LCSR,400.0,10Sep,,,,1005
+AIR-051,Air,LCSR,400.0,10Sep,,,,830
+AIR-052,Air,LCSR,400.0,10Sep,,,,748
+AIR-053,Air,LCSR,400.0,10Sep,,,,782
+AIR-054,Air,LCSR,400.0,10Sep,,,,833
+AIR-055,Air,LCSR,400.0,10Sep,,,,805
+AIR-056,Air,LCSR,400.0,10Sep,,,,464
+AIR-057,Air,LCSR,400.0,10Sep,,,,773
+AIR-058,Air,LCSR,400.0,10Sep,,,,700
+AIR-059,Air,LCSR,400.0,10Sep,,,,600
+AIR-060,Air,LCSR,450.0,Base workbook,,,,769
+AIR-061,Air,LCSR,450.0,Base workbook,,,,969
+AIR-062,Air,LCSR,450.0,Base workbook,,,,783
+AIR-063,Air,LCSR,450.0,Base workbook,,,,1023
+AIR-064,Air,LCSR,450.0,30Aug,,,,741
+AIR-065,Air,LCSR,450.0,30Aug,,,,747
+AIR-066,Air,LCSR,450.0,30Aug,,,,760
+AIR-067,Air,LCSR,450.0,30Aug,,,,860
+AIR-068,Air,LCSR,450.0,30Aug,,,,1076
+AIR-069,Air,LCSR,450.0,30Aug,,,,794
+AIR-070,Air,LCSR,450.0,30Aug,,,,1076
+AIR-071,Air,LCSR,450.0,30Aug,,,,802
+AIR-072,Air,LCSR,450.0,30Aug,,,,856
+AIR-073,Air,LCSR,500.0,Base workbook,,,,598
+AIR-074,Air,LCSR,500.0,Base workbook,,,,775
+AIR-075,Air,LCSR,500.0,Base workbook,,,,605
+AIR-076,Air,LCSR,500.0,Base workbook,,,,689
+AIR-077,Air,LCSR,500.0,30Aug,,,,947
+AIR-078,Air,LCSR,500.0,30Aug,,,,910
+AIR-079,Air,LCSR,500.0,30Aug,,,,910
+AIR-080,Air,LCSR,500.0,30Aug,,,,829
+AIR-081,Air,LCSR,500.0,30Aug,,,,583
+AIR-082,Air,LCSR,500.0,30Aug,,,,637
+AIR-083,Air,LCSR,500.0,30Aug,,,,825
+AIR-084,Air,LCSR,500.0,30Aug,,,,557
+AIR-085,Air,LCSR,500.0,30Aug,,,,397
+AIR-086,Air,LCSR,500.0,30Aug,,,,470
+AIR-087,Air,LCSR,550.0,Base workbook,,,,597
+AIR-088,Air,LCSR,550.0,Base workbook,,,,665
+AIR-089,Air,LCSR,550.0,Base workbook,,,,621
+AIR-090,Air,Plunge,150.0,Base workbook,,,,1076
+AIR-091,Air,Plunge,150.0,Base workbook,,,,1076
+AIR-092,Air,Plunge,150.0,Base workbook,,,,1076
+AIR-093,Air,Plunge,150.0,Base workbook,,,,1076
+AIR-094,Air,Plunge,200.0,Base workbook,,,,1076
+AIR-095,Air,Plunge,200.0,Base workbook,,,,1076
+AIR-096,Air,Plunge,200.0,Base workbook,,,,1076
+AIR-097,Air,Plunge,200.0,Base workbook,,,,1076
+AIR-098,Air,Plunge,250.0,Base workbook,,,,1076
+AIR-099,Air,Plunge,250.0,Base workbook,,,,1076
+AIR-100,Air,Plunge,250.0,Base workbook,,,,1076
+AIR-101,Air,Plunge,250.0,Base workbook,,,,1076
+AIR-102,Air,Plunge,300.0,Base workbook,,,,1076
+AIR-103,Air,Plunge,300.0,Base workbook,,,,1076
+AIR-104,Air,Plunge,300.0,Base workbook,,,,1076
+AIR-105,Air,Plunge,350.0,Base workbook,,,,1076
+AIR-106,Air,Plunge,350.0,Base workbook,,,,1076
+AIR-107,Air,Plunge,350.0,Base workbook,,,,1076
+AIR-108,Air,Plunge,350.0,Base workbook,,,,1076
+AIR-109,Air,Plunge,350.0,Base workbook,,,,1076
+AIR-110,Air,Plunge,400.0,Base workbook,,,,1076
+AIR-111,Air,Plunge,400.0,Base workbook,,,,1076
+AIR-112,Air,Plunge,400.0,Base workbook,,,,1076
+AIR-113,Air,Plunge,400.0,Base workbook,,,,1076
+AIR-114,Air,Plunge,450.0,Base workbook,,,,1076
+AIR-115,Air,Plunge,450.0,Base workbook,,,,1076
+AIR-116,Air,Plunge,450.0,Base workbook,,,,458
+AIR-117,Air,Plunge,500.0,Base workbook,,,,863
+AIR-118,Air,Plunge,500.0,Base workbook,,,,860
+AIR-119,Air,Plunge,500.0,Base workbook,,,,998
+AIR-120,Air,Plunge,500.0,Base workbook,,,,831
+AIR-121,Air,Plunge,550.0,Base workbook,,,,976
+AIR-122,Air,Plunge,550.0,Base workbook,,,,737
+AIR-123,Air,Plunge,550.0,Base workbook,,,,802
+AIR-124,Air,Plunge,550.0,Base workbook,,,,761
+AIR-125,Air,Reverse plunge,150.0,Base workbook,,,,1076
+AIR-126,Air,Reverse plunge,150.0,Base workbook,,,,1076
+AIR-127,Air,Reverse plunge,150.0,Base workbook,,,,1076
+AIR-128,Air,Reverse plunge,150.0,Base workbook,,,,1076
+AIR-129,Air,Reverse plunge,200.0,Base workbook,,,,1076
+AIR-130,Air,Reverse plunge,200.0,Base workbook,,,,1076
+AIR-131,Air,Reverse plunge,200.0,Base workbook,,,,1076
+AIR-132,Air,Reverse plunge,200.0,Base workbook,,,,1076
+AIR-133,Air,Reverse plunge,250.0,Base workbook,,,,1076
+AIR-134,Air,Reverse plunge,250.0,Base workbook,,,,1076
+AIR-135,Air,Reverse plunge,250.0,Base workbook,,,,1076
+AIR-136,Air,Reverse plunge,250.0,Base workbook,,,,1076
+AIR-137,Air,Reverse plunge,300.0,Base workbook,,,,1076
+AIR-138,Air,Reverse plunge,300.0,Base workbook,,,,1076
+AIR-139,Air,Reverse plunge,300.0,Base workbook,,,,1076
+AIR-140,Air,Reverse plunge,350.0,Base workbook,,,,1076
+AIR-141,Air,Reverse plunge,350.0,Base workbook,,,,1076
+AIR-142,Air,Reverse plunge,350.0,Base workbook,,,,1076
+AIR-143,Air,Reverse plunge,350.0,Base workbook,,,,1076
+AIR-144,Air,Reverse plunge,350.0,Base workbook,,,,1076
+AIR-145,Air,Reverse plunge,400.0,Base workbook,,,,1076
+AIR-146,Air,Reverse plunge,400.0,Base workbook,,,,1076
+AIR-147,Air,Reverse plunge,400.0,Base workbook,,,,1076
+AIR-148,Air,Reverse plunge,400.0,Base workbook,,,,1076
+AIR-149,Air,Reverse plunge,450.0,Base workbook,,,,1076
+AIR-150,Air,Reverse plunge,450.0,Base workbook,,,,1076
+AIR-151,Air,Reverse plunge,450.0,Base workbook,,,,1076
+AIR-152,Air,Reverse plunge,500.0,Base workbook,,,,1076
+AIR-153,Air,Reverse plunge,500.0,Base workbook,,,,1076
+AIR-154,Air,Reverse plunge,500.0,Base workbook,,,,1076
+AIR-155,Air,Reverse plunge,500.0,Base workbook,,,,1076
+AIR-156,Air,Reverse plunge,550.0,Base workbook,,,,1076
+AIR-157,Air,Reverse plunge,550.0,Base workbook,,,,1076
+AIR-158,Air,Reverse plunge,550.0,Base workbook,,,,1076
+AIR-159,Air,Reverse plunge,550.0,Base workbook,,,,1076
+SODIUM-160,Sodium,LCSR,250.0,Base workbook,0.0,,60.0,152
+SODIUM-161,Sodium,LCSR,250.0,Base workbook,3.0,,60.0,152
+SODIUM-162,Sodium,LCSR,250.0,Base workbook,4.0,,60.0,156
+SODIUM-163,Sodium,LCSR,250.0,Base workbook,5.0,,60.0,152
+SODIUM-164,Sodium,LCSR,250.0,Base workbook,6.0,,60.0,160
+SODIUM-165,Sodium,LCSR,250.0,Base workbook,7.0,,60.0,152
+SODIUM-166,Sodium,LCSR,350.0,Base workbook,0.0,,60.0,158
+SODIUM-167,Sodium,LCSR,350.0,Base workbook,3.0,,60.0,159
+SODIUM-168,Sodium,LCSR,350.0,Base workbook,4.0,,60.0,158
+SODIUM-169,Sodium,LCSR,350.0,Base workbook,5.0,,60.0,158
+SODIUM-170,Sodium,LCSR,350.0,Base workbook,6.0,,60.0,158
+SODIUM-171,Sodium,LCSR,350.0,Base workbook,7.0,,60.0,158
+WATER-172,Water,LCSR,,Base workbook,,45.0,60.0,135
+WATER-173,Water,LCSR,,Base workbook,,45.0,60.0,135
+WATER-174,Water,LCSR,,Base workbook,,45.0,60.0,135
+WATER-175,Water,LCSR,,Base workbook,,90.0,60.0,135
+WATER-176,Water,LCSR,,Base workbook,,90.0,60.0,135
+WATER-177,Water,LCSR,,Base workbook,,90.0,60.0,135
+WATER-178,Water,LCSR,,Base workbook,,135.0,60.0,135
+WATER-179,Water,LCSR,,Base workbook,,135.0,60.0,135
+WATER-180,Water,LCSR,,Base workbook,,135.0,60.0,135
+WATER-181,Water,LCSR,,Base workbook,,180.0,60.0,135
+WATER-182,Water,LCSR,,Base workbook,,180.0,60.0,135
+WATER-183,Water,LCSR,,Base workbook,,180.0,60.0,135
+WATER-184,Water,LCSR,,Base workbook,,300.0,60.0,135
+WATER-185,Water,LCSR,,Base workbook,,300.0,60.0,135
+WATER-186,Water,LCSR,,Base workbook,,400.0,60.0,135
+WATER-187,Water,LCSR,,Base workbook,,400.0,60.0,135
+WATER-188,Water,LCSR,,Base workbook,,500.0,60.0,135
+WATER-189,Water,LCSR,,Base workbook,,500.0,60.0,135
+WATER-190,Water,LCSR,,Base workbook,,600.0,60.0,135
+WATER-191,Water,LCSR,,Base workbook,,600.0,60.0,135
+WATER-192,Water,LCSR,,Base workbook,,1000.0,60.0,135
+WATER-193,Water,LCSR,,Base workbook,,0.0,60.0,119
+WATER-194,Water,LCSR,,Base workbook,,0.0,50.0,119
+WATER-195,Water,LCSR,,Base workbook,,0.0,40.0,119
+WATER-196,Water,LCSR,,Base workbook,,0.0,30.0,119
+WATER-197,Water,LCSR,,Base workbook,,0.0,60.0,119
+WATER-198,Water,LCSR,,Base workbook,,0.0,60.0,119
+WATER-199,Water,LCSR,,Base workbook,,0.0,60.0,119
+WATER-200,Water,LCSR,,Base workbook,,0.0,90.0,119
+WATER-201,Water,LCSR,,Base workbook,,0.0,90.0,119
+WATER-202,Water,LCSR,,Base workbook,,0.0,40.0,119

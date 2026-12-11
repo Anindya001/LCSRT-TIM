@@ -79,7 +79,9 @@ def save(fig,path):
 
 def run(data,out,figs,B=300):
     data=Path(data);out=Path(out);figs=Path(figs);out.mkdir(parents=True,exist_ok=True);figs.mkdir(parents=True,exist_ok=True)
-    r=pd.read_csv(data/'runs.csv'); s=pd.read_csv(data/'samples.csv');rng=np.random.default_rng(20261211)
+    r=pd.read_csv(data/'runs.csv'); samples_path=data/'samples.csv'
+    if not samples_path.exists():samples_path=data/'samples.csv.xz'
+    s=pd.read_csv(samples_path);rng=np.random.default_rng(20261211)
     air=[];fits=[];dets=[];traces=[];variants=[]
     for a in r.itertuples():
         d=s[s.run_id==a.run_id];t=d.time_s.to_numpy();y=d.temperature_C.to_numpy()

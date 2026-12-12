@@ -1,30 +1,49 @@
-# LCSRT-TIM | R7 reproducibility package
+# LCSRT-TIM — R14 paper reproduction
 
-This package reconstructs the numerical data underlying the thermocouple LCSR study and distinguishes conditional estimation uncertainty, between-run variation, fit-model sensitivity and structural non-identifiability. It does not establish an installed sensor's response-time compliance.
+**In Situ Thermocouple Response-Time Estimation for Reactor Monitoring: Modal Identifiability and Uncertainty**
 
-## Reproduce
+This is the numerical companion to the IEEE TIM manuscript and supplement. It distinguishes an effective electrical decay constant, a model-dependent external response crossing, and a conditional structural bound. It is not a plant-specific qualification.
 
-Python 3.10+; install `requirements.txt` in a virtual environment. The curated data are supplied as ordinary CSVs in the review package and as XZ-compressed samples (`data/samples.csv.xz`) in the public repository. The runner accepts either representation without manual decompression. Run:
+## Reproduce the paper
 
-```sh
-python -m pip install -r requirements.txt
-python -m unittest -v test_analysis.py
-python analyse.py --bootstrap 1000
-```
-
-To reconstruct the CSVs directly from the original private Drive archive and R6 master register:
+Python 3.12 is recommended. From the repository root:
 
 ```sh
-python prepare_data.py All_Insitu_data.zip TIM_LCSR_Master_R6.xlsx --out data
+python -m pip install -r analysis_r8/requirements-lock.txt
+python paper/reproduce.py
 ```
 
-The extractor checks the original archive MD5, individual XLSX SHA-256 values, row counts, monotonic relative time grids and every master sample. It retains full numerical traces within the archived register's source row bounds, not every pre-cut-off DAQ sample. One empty air repeat is retained in `runs.csv`. `samples.csv` contains 151327 records and 201 nonempty runs; no DAQ timestamps or source filenames are included. `provenance.csv` is a workbook digest per run. `published_air.csv` records historical reference values, not reconstructed measurements.
+The default is a complete fresh calculation from the curated observations: 151,327 samples, 201 nonempty records, 131 LCSR records and 70 plunge/reverse-plunge records. Fixed seed 2026, R8 1,000 bootstrap draws / 1,000 Monte Carlo trials / 200 inner draws, R9 200 / 200 / 200. The R9 three-mode study follows reconstruction. The runner runs both test suites, produces the paper-numbered PDF and 450 dpi PNG figures, and writes a numerical reconciliation report. A mismatch in published headline results fails the run rather than silently updating the manuscript.
 
-`results/` includes per-run fits, conditional interval sensitivity to block length, eight fit scenarios, air crossing sensitivity, residuals, detection thresholds, and summaries. `figures/` contains vector PDF and 450 dpi PNG versions. `manuscript/` contains IEEEtran source. The setup figure uses the original laboratory photograph from the M.Tech review (slide 9) and a labelled schematic of the water apparatus, not a purported photograph. The public repository contains the curated numerical traces and results, not the original acquisition archive, photographs or manuscript. The original archive and photographs remain subject to institutional release approval. Do not treat sensitivity scenarios as calibrated probabilities or safety qualification. No independent sodium repeatability estimate is available.
+For a fast redraw of the existing committed result tables, without re-estimating:
 
-## Numerical conventions
+```sh
+python paper/reproduce.py --plots-only
+```
 
-Time is the archived workbook grid. The fit is a positive-amplitude exponential with free baseline, estimated via variable projection in log time constant; time origin is shifted for numerical conditioning, not to infer switch timing. Residual bootstrap uses circular blocks of lengths 1, 5 and 10, fixed seed 20261211, 1000 draws each. The 1024-point log-grid projection is refined by a local quadratic; unit test compares it against continuous optimisation. The model-scenario range is an envelope of fitted values, not a confidence interval. Detection uses a local projected sensitivity approximation (IID and stationary AR(1)), not a physical proof of detectability. One-hidden-mode bounds are conditional on the serial all-pole model and stipulated pole ratio.
+The two routes are explicitly distinguished in the execution report. The original R8 and R9 analyses and their committed numerical evidence are retained; the public input data are unchanged. The original private DAQ files, experimental photographs, and COMSOL project are not redistributed here.
 
-Curated sample CSV SHA-256: `de2faf0ef9511542b23cd5d3891c4ddcb4cb9d6925762842c8d63f8e2eac4b9e`.
-Compressed sample XZ SHA-256: `8bf7367604713675d9cf697af5ea9dbe0ab7f613c53b131ce80cee19626eea17`.
+## Repository layout
+
+| Path | Purpose |
+|---|---|
+| [data/](data/) | Released compressed numerical observations, run register, source digests, published air table |
+| [analysis_r8/](analysis_r8/) | Recorded crossings, one-mode fits, repeat dispersion, channel diagnostics, detection and thermal sensitivity |
+| [analysis_r9/](analysis_r9/) | External reconstruction, two/three-mode diagnostics, historical FEM reconciliation, bootstrap and Monte Carlo |
+| [paper/](paper/) | Single reproduction entrypoint, R14 figure mapping, full-width plots and verification |
+| paper/output/ | Generated publication figures, source mapping, checksums and numerical reconciliation report (Actions artifact) |
+
+[Figure and table crosswalk](paper/FIGURE_MAP.md) · [R8 methods](analysis_r8/README.md) · [R9 methods](analysis_r9/README.md) · [R9 results](analysis_r9/RESULTS.md)
+
+The root R7 scripts and results are historical; do not use them as the authoritative R14 calculation. The original source release is commit 8c81fc4 (R8) and 91e6dd6 (R9). The data SHA-256 is de2faf0ef9511542b23cd5d3891c4ddcb4cb9d6925762842c8d63f8e2eac4b9e (decompressed).
+
+## Interpretation
+
+- Air comparison is between unpaired group medians, not a traceable calibration.
+- Water impeller speed is not a calibrated local film coefficient.
+- Sodium has no independent repeat at a specified condition; the 7 m/s records are retained and marked exploratory.
+- The historical FEM points are raster digitisation, not COMSOL solver arrays. A fitted ROM is not a new FEM simulation.
+- Conditional bootstrap precision, alternative model sensitivity and unresolved dynamics are reported separately. Numerical screens do not prove the physical topology.
+- Figure 8(b) uses a fixed-candidate-ratio local approximation; the separate 53-ratio search has a different multiplicity correction.
+
+Only the numerical figures are reproducible from this public repository. Figure 1, Figure 2 and Supplement Figures S1–S4 and S6 use documentary or schematic assets in the separate R14 LaTeX package; they are not fabricated or published here.

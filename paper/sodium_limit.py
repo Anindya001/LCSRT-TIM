@@ -51,6 +51,9 @@ for i,(T,g) in enumerate(F.groupby("T")):
     y.errorbar(v,1000*g.tau_s,yerr=1000*np.array([g.tau_s-g.ci_lo_s,g.ci_hi_s-g.tau_s]),fmt="o" if i==0 else "s",color=c,ms=3,capsize=2,label=f"{T:g} °C")
 y.axvspan(6.75,7.25,color=".8",alpha=.3);y.axhspan(239.399805,246.086080,color="#00866B",alpha=.12,label="Common scenario overlap")
 y.set(xlabel="Nominal sodium velocity (m/s)",ylabel="Effective decay (ms)",title="(b) Observations and sensitivity");y.legend(loc="upper left")
-for ax in (x,y):ax.set_title(ax.get_title(),loc="left",fontweight="bold")
+for ax in (x,y):
+    label=ax.get_title()
+    ax.set_title("",loc="center")
+    ax.set_title(label,loc="left",fontweight="bold",fontsize=9)
 fig.savefig(O/"sodium_internal_limit.pdf");fig.savefig(O/"sodium_internal_limit.png",dpi=450)
 print(pd.DataFrame(rows).to_string(index=False));print(pd.DataFrame(limits).to_string(index=False))

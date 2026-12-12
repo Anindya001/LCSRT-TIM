@@ -25,7 +25,9 @@ COL=[blue,orange,green,purple]
 plt.rcParams.update({"font.family":"serif","font.serif":["STIXGeneral","DejaVu Serif"],"mathtext.fontset":"stix","font.size":9,"axes.labelsize":9.5,"axes.titlesize":9.5,"legend.fontsize":8,"xtick.labelsize":8,"ytick.labelsize":8,"axes.spines.top":False,"axes.spines.right":False,"pdf.fonttype":42,"axes.grid":True,"grid.alpha":.15,"legend.frameon":False,"lines.linewidth":1.45,"savefig.bbox":None,"figure.facecolor":"white","axes.axisbelow":True})
 def save(fig,path):
     for ax in fig.axes:
-        ax.set_title(ax.get_title(),loc="left",fontweight="bold")
+        label=ax.get_title()
+        ax.set_title("",loc="center")
+        ax.set_title(label,loc="left",fontweight="bold",fontsize=9)
         if ax.get_legend() is not None: ax.get_legend().set_frame_on(False)
     fig.set_size_inches(7.15,2.65)
     fig.tight_layout(pad=.7,w_pad=1.1)

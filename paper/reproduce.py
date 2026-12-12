@@ -31,6 +31,7 @@ def main():
         run("run_all.py","--seed",2026,"--bootstrap",200,"--mc",200,"--mc-boot",200,cwd=R9)
         run("model_order.py",cwd=R9)
     run(str(P/"verify.py"))
+    run(str(P/"uncertainty.py"))
     run(str(P/"plot_figures.py"))
     files=sorted(f for f in out.rglob("*") if f.is_file() and f.name not in {"execution.json","SHA256SUMS"})
     digest="".join(hashlib.sha256(f.read_bytes()).hexdigest()+"  "+f.relative_to(out).as_posix()+"\n" for f in files)

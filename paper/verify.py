@@ -1,4 +1,4 @@
-"""Reconcile headline R14 claims with regenerated tables; fail on material mismatch."""
+"""Reconcile headline R18 claims with regenerated tables; fail on material mismatch."""
 from pathlib import Path
 import hashlib, lzma, json
 import numpy as np
@@ -44,4 +44,4 @@ for n,v in [(8,15.74),(32,4.16),(64,2.70)]:
 pd.DataFrame(checks).to_csv(out/"headline_checks.csv",index=False)
 print(pd.DataFrame(checks).to_string(index=False))
 if not all(x["passed"] for x in checks):
-    raise SystemExit("R14 reconciliation failed; inspect headline_checks.csv")
+    raise SystemExit("R18 reconciliation failed; inspect headline_checks.csv")

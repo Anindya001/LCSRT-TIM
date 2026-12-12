@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+analysis_r8/figures/
+analysis_r9/figures/
+paper/output/

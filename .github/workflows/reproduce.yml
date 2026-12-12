@@ -1,7 +1,7 @@
-name: Reproduce TIM R14
+name: Reproduce TIM R18
 on:
   push:
-    branches: [paper-r14]
+    branches: [submission-r18]
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install pinned numerical dependencies
-        run: python -m pip install -r analysis_r8/requirements-lock.txt
+        run: python -m pip install -r requirements.txt
       - name: Verify existing committed tables and redraw
         run: python paper/reproduce.py --plots-only
       - name: Full fresh analysis
@@ -24,7 +24,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: TIM-R14-reproduction
+          name: TIM-R18-reproduction
           path: |
             paper/output/
             analysis_r8/results/

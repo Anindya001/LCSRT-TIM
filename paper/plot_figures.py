@@ -1,4 +1,4 @@
-"""Generate the numerical PDF assets referenced by R14, without a GUI."""
+"""Generate the numerical PDF assets referenced by R18, without a GUI."""
 from pathlib import Path
 import sys, shutil, json
 import numpy as np
@@ -76,9 +76,10 @@ done(fig,"r13-03_measured_transients")
 # Main Fig. 4: only published numbers in the historical panel.
 D=b("air_comparison");fig,(x,y)=pair()
 line(x,D["T"],D.plunge_s,"Published plunge",0);line(x,D["T"],D.lcsr_published_s,"Published LCSR",1,"--","s")
-title(x,"(a) INDICON Table III","Setpoint temperature (°C)","Response time (s)");x.legend()
+title(x,"(a) Earlier study","Setpoint temperature (°C)","Response time (s)");x.legend()
 for i,(col,lab,ls,m) in enumerate([("plunge_median","Plunge median","-","o"),("one","One-mode decay",":","v"),("exact","Two-mode crossing","--","s")]):line(y,D["T"],D[col],lab,i,ls,m)
 title(y,"(b) Full-record group medians","Setpoint temperature (°C)","Time (s)");y.legend()
+for ax in (x,y): ax.set_xticks(D["T"])
 done(fig,"r13-02_air_indicon")
 # Main Fig. 5: historical digitisation + analytical dimensionless model.
 D=b("fem_model_comparison");fig,(x,y)=pair()
@@ -113,10 +114,31 @@ y.set(xscale="log",yscale="log");y.set_xticks([4,8,16,32,64],["4","8","16","32",
 from matplotlib.ticker import NullFormatter
 y.xaxis.set_minor_formatter(NullFormatter());y.yaxis.set_minor_formatter(NullFormatter());y.set_yticks([2,5,10,20,50],["2","5","10","20","50"])
 title(y,r"(b) Fast-mode detection ($\beta=0.1$)","Samples per slow constant","Cut-off amplitude / noise SD");y.legend(title="Cut-off delay");done(fig,"bounds_acquisition")
-# Supplement S7: published FEM values and exact crossing, not unpublished poles.
+# Supplement S6: published FEM values and exact crossing, not unpublished poles.
 D=b("historical_fem_air");fig,(x,y)=pair()
 line(x,D["T"],D.fem_s,"Published FEM",0);line(x,D["T"],D.experimental_s,"Published LCSR",1,"--","s")
-title(x,"(a) INDICON Table IV","Setpoint (°C)","Response time (s)");x.legend()
+title(x,"(a) Earlier study","Setpoint (°C)","Response time (s)");x.legend()
 beta=np.linspace(0,.99,300);y.plot(beta,ext(beta,1),c=blue,label="Exact");y.plot(beta,1-np.log1p(-beta),"--",c=orange,label="Tail approximation")
 title(y,"(b) Reconstruction formula",r"Pole ratio $\beta=\tau_f/\tau_s$",r"$t_{63}/\tau_s$");y.legend();done(fig,"r13-08_fem_indicon")
 print("Generated",len(list(OUT.glob("*.pdf"))),"numerical PDFs")
+
+# Export only the 17 numerical figures used in the R18 manuscript pair.
+# Historical plotting stems are internal and are not part of the public artifact.
+import csv
+mapping = [["3","r13-03_measured_transients","fig03","Representative transients and water dependence"],["4","r13-02_air_indicon","fig04","Historical and present air group comparison"],["5","heat_transfer","fig05","Historical COMSOL sweep and coupled thermal modes"],["6","../sodium_internal_limit","fig06","High-conductance criterion and sodium observations"],["7","r9-10_response_uncertainty","fig07","Conditional precision and model sensitivity"],["8","bounds_acquisition","fig08","Hidden-pole bound and acquisition design"],["S4","r9-01_excitation","figS04","Heating feasibility and empirical law"],["S6","r13-08_fem_indicon","figS06","Historical FEM air comparison and exact crossing"],["S7","09_sampling_diameter","figS07","Sampling and diameter sensitivity"],["S8","07_detect_bias","figS08","Detection threshold and omitted-mode bias"],["S9","02_air_campaigns","figS09","Air campaign variation"],["S10","r9-09_model_order","figS10","Three-mode diagnostic"],["S11","04_water_models","figS11","Water likelihood and model comparison"],["S12","06_channel","figS12","Sodium channel and residual diagnostics"],["S13","08_monte_carlo","figS13","Conditional Monte Carlo coverage and power"],["S14","13_fitted_search","figS14","Fitted-null candidate search"],["S15","12_external_envelopes","figS15","Conditional structural envelopes"]]
+for number, stem, asset, description in mapping:
+    for suffix in (".pdf", ".png"):
+        source=OUT/(stem+suffix)
+        target=OUT/(asset+suffix)
+        if not source.is_file(): raise FileNotFoundError(source)
+        source.replace(target)
+keep={asset+suffix for _,_,asset,_ in mapping for suffix in (".pdf",".png")}
+for f in OUT.iterdir():
+    if f.is_file() and f.suffix in (".pdf",".png") and f.name not in keep:
+        f.unlink()
+assert len(list(OUT.glob("*.pdf")))==17
+assert len(list(OUT.glob("*.png")))==17
+with (OUT.parent/"publication_figures.csv").open("w", newline="") as f:
+    w=csv.writer(f);w.writerow(["figure","asset","description"])
+    w.writerows((number,"figures/"+asset+".pdf",description) for number,_,asset,description in mapping)
+print("R18 publication export: 17 vector PDFs and 17 PNG previews")

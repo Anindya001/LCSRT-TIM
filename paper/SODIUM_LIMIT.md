@@ -1,6 +1,6 @@
 # Internal thermal transport limit in sodium
 
-The hypothesis originates in the M.Tech. presentation, slides 19, 25–28 and 33–35. The original lumped additive relation is made exact for the **mean** step response of the coupled two-node model:
+The hypothesis originates in the historical experimental investigation. The original lumped additive relation is made exact for the **mean** step response of the coupled two-node model:
 `mean = Cj/g + (Cj+Cs)/(hA)`. The 63.2% crossing is computed separately. With eta=hA/g, chi=Cs/Cj, tau0=Cj/g, the mean is tau0[1+(1+chi)/eta]. The fractional sensitivity of the mean to h is -(1+chi)/(eta+1+chi), tending to zero at high eta. The slow pole tends to tau0; the fast pole tends to Cs/(hA), and the external crossing tends to tau0. For a given fractional tolerance e, eta >= (1+chi)/e suffices for the mean; the exact crossing tolerance is calculated independently. For chi=1, a crossing within 5% of the internal limit requires eta >=40.2342. With an illustrative tau0=250 ms, the fast pole is about 6.06 ms there, well below the archived 31 ms sample spacing. This is an illustrative calculation, not an inference of eta in sodium.
 
 ## Evidence
@@ -9,7 +9,7 @@ From the twelve committed R8 effective fits: through 6 m/s, the ten-condition me
 
 The historical COMSOL digitisation is consistent with saturation at increasing h. Its fitted asymptotes (~0.335 s additive and ~0.328 s ROM) cannot be equated to the approximately 0.25 s experimental sodium decay. This is a model-dependent comparison; there is no independent calibration of h or g.
 
-## Manuscript wording
+## Interpretation
 
 High sodium heat transfer offers a physically motivated explanation for the weak velocity dependence of the effective decay over the investigated conditions. In the internal-transport limit, the surface contribution vanishes and the external response approaches a first-order internal scale. The observations are compatible with, but do not prove, this limit: failure to resolve a second mode cannot distinguish a negligible fast pole from insufficient excitation or acquisition resolution. Changes in internal contact or ageing may still alter the response. The data cannot establish an installation-independent or flow-independent response, or demonstrate a safety timing-budget margin.
 

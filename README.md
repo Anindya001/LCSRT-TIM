@@ -1,49 +1,39 @@
-# LCSRT-TIM — R14 paper reproduction
+# Thermocouple LCSR — IEEE TIM numerical companion
 
-**In Situ Thermocouple Response-Time Estimation for Reactor Monitoring: Modal Identifiability and Uncertainty**
+**In Situ Thermocouple Response-Time Estimation: Thermal Transport, Modal Resolution and Measurement Uncertainty**
 
-This is the numerical companion to the IEEE TIM manuscript and supplement. It distinguishes an effective electrical decay constant, a model-dependent external response crossing, and a conditional structural bound. It is not a plant-specific qualification.
+This submission branch accompanies the R18 manuscript (8 pages) and supplement (16 pages). It contains the curated numerical observations, two complementary estimators, statistical and structural uncertainty calculations, historical finite-element comparison, and the publication figure workflow. No user interface or private acquisition archive is required.
 
-## Reproduce the paper
+## Reproduce
 
-Python 3.12 is recommended. From the repository root:
+Use Python 3.12. From a clean checkout:
 
 ```sh
-python -m pip install -r analysis_r8/requirements-lock.txt
+python -m pip install -r requirements.txt
 python paper/reproduce.py
 ```
 
-The default is a complete fresh calculation from the curated observations: 151,327 samples, 201 nonempty records, 131 LCSR records and 70 plunge/reverse-plunge records. Fixed seed 2026, R8 1,000 bootstrap draws / 1,000 Monte Carlo trials / 200 inner draws, R9 200 / 200 / 200. The R9 three-mode study follows reconstruction. The runner runs both test suites, produces the manuscript-named PDF and 450 dpi PNG figures, and writes a numerical reconciliation report. A mismatch in published headline results fails the run rather than silently updating the manuscript.
+The default run performs the numerical tests, fresh analysis, model-order diagnostics, 33 reconciliation checks, uncertainty calculations and generation of 17 publication PDFs and PNG previews. A mismatch in a headline claim fails the run. Seed 2026; effective-decay analysis: 1000 bootstrap draws and 1000 MC replicates, 200 inner draws; external reconstruction: 200 bootstrap and 200 MC replicates, 200 inner draws.
 
-For a fast redraw of the existing committed result tables, without re-estimating:
+`python paper/reproduce.py --plots-only` verifies and redraws the committed results without claiming fresh estimation. Both modes replace the generated `paper/output/` directory. The full run also refreshes the intermediate numerical result tables. GitHub Actions archives the output and the two sets of result tables. The artifact is not the archival source of record; the commit and released inputs are.
 
-```sh
-python paper/reproduce.py --plots-only
-```
+## Repository structure
 
-The two routes are explicitly distinguished in the execution report. The original R8 and R9 analyses and their committed numerical evidence are retained; the public input data are unchanged. The original private DAQ files, experimental photographs, and COMSOL project are not redistributed here.
-
-## Repository layout
-
-| Path | Purpose |
+| Path | Role |
 |---|---|
-| [data/](data/) | Released compressed numerical observations, run register, source digests, published air table |
-| [analysis_r8/](analysis_r8/) | Recorded crossings, one-mode fits, repeat dispersion, channel diagnostics, detection and thermal sensitivity |
-| [analysis_r9/](analysis_r9/) | External reconstruction, two/three-mode diagnostics, historical FEM reconciliation, bootstrap and Monte Carlo |
-| [paper/](paper/) | Single reproduction entrypoint, R14 figure mapping, full-width plots and verification |
-| paper/output/ | Generated publication figures, source mapping, checksums and numerical reconciliation report (Actions artifact) |
+| `data/` | Released observations, run register, source provenance and published air data |
+| `analysis_r8/` | Effective electrical decay, crossings, channel diagnostics, detection and thermal sensitivity |
+| `analysis_r9/` | Serial-model external reconstruction, two/three-mode diagnostics, historical FEM comparison and coverage |
+| `paper/reproduce.py` | Single submission reproduction entry point |
+| `paper/output/` | Generated uncertainty and internal-limit tables, 33 checks, exact manuscript figure filenames, checksums and execution record |
+| `prepare_data.py` | Provenance-only extraction utility; requires authorised original archive, master workbook and openpyxl; not needed for reproduction |
 
-[Figure and table crosswalk](paper/FIGURE_MAP.md) · [Uncertainty analysis](paper/UNCERTAINTY.md) · [Sodium internal-limit hypothesis](paper/SODIUM_LIMIT.md) · [R8 methods](analysis_r8/README.md) · [R9 methods](analysis_r9/README.md) · [R9 results](analysis_r9/RESULTS.md)
+[Publication figure crosswalk](paper/FIGURE_MAP.md) · [Uncertainty conventions](paper/UNCERTAINTY.md) · [Sodium internal-limit analysis](paper/SODIUM_LIMIT.md) · [Effective-decay methods](analysis_r8/README.md) · [External reconstruction methods](analysis_r9/README.md)
 
-The obsolete root R7 runner, duplicate tests and three redundant result tables have been removed from this branch; they remain in the historical commits. The tested core functions remain in analysis_r8/legacy.py. The original source release is commit 8c81fc4 (R8) and 91e6dd6 (R9). The data SHA-256 is de2faf0ef9511542b23cd5d3891c4ddcb4cb9d6925762842c8d63f8e2eac4b9e (decompressed).
+The dataset contains 151,327 observations in 201 nonempty records. The 131 LCSR records and 70 plunge/reverse-plunge records are distinct. The decompressed observations have SHA-256 `de2faf0ef9511542b23cd5d3891c4ddcb4cb9d6925762842c8d63f8e2eac4b9e`. The original analysis snapshots are commits `8c81fc4` and `91e6dd6`; the complete prior fresh numerical run [48904863005](https://github.com/Anindya001/LCSRT-TIM/actions/runs/48904863005) passed all 33 headline checks at commit `04da2f72d5f3f9a67a27ea7c0422b6a573580a9b`. R18 changes the publication export and organisation, not the numerical estimators or observations. Historical plots, logs and superseded manifests remain in Git history, not in the submission working tree.
 
-## Interpretation
+## Scope and interpretation
 
-- Air comparison is between unpaired group medians, not a traceable calibration.
-- Water impeller speed is not a calibrated local film coefficient.
-- Sodium has no independent repeat at a specified condition; the 7 m/s records are retained and marked exploratory.
-- The historical FEM points are raster digitisation, not COMSOL solver arrays. A fitted ROM is not a new FEM simulation.
-- Conditional bootstrap precision, alternative model sensitivity and unresolved dynamics are reported separately. Numerical screens do not prove the physical topology.
-- Figure 8(b) uses a fixed-candidate-ratio local approximation; the separate 53-ratio search has a different multiplicity correction.
+Air group comparisons are unpaired; water impeller speed is not a measured local film coefficient. Sodium has no independent repeat at a specified condition and no resolved second mode; the 7 m/s observations are retained. The internal-dominance criterion is analytical, not proof of installation independence. The historical COMSOL comparison uses digitised points, not solver arrays. Conditional bootstrap precision, scenario sensitivity, repeat dispersion and structural bounds are separate quantities. This is a sensor measurement study, not plant safety qualification.
 
-Only the numerical figures are reproducible from this public repository. Figure 1, Figure 2 and Supplement Figures S1–S4 and S6 use documentary or schematic assets in the separate R14 LaTeX package; they are not fabricated or published here.
+The manuscript, supplement, archival photographs and original COMSOL models are maintained separately. Documentary assets are not part of this public numerical release. No claim is made that the archived source files are publicly available.

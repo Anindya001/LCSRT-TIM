@@ -1,6 +1,6 @@
 # R9: external response-time reconstruction and historical reconciliation
 
-This extension uses the immutable R8 curated dataset (151327 observations, 201 nonempty records) and preserves R8. Run from the repository root:
+This module uses the same curated dataset as the effective-decay analysis (151327 observations, 201 nonempty records) to calculate external-crossing candidates and related model diagnostics. Run from the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -17,4 +17,4 @@ All time constants and crossings in the CSV tables are in seconds unless explici
 
 `historical.py`: original thesis Table 2 / INDICON Table II (45 feasibility values, temperature rise relative to 25 C), thesis Table 7 sodium values, both archived sodium workbook Summary sheets, thesis Table 9 / INDICON Table IV FEM comparisons, and marker centres digitised from thesis Figs 51 and 53. Original numerical solver arrays and model file are unavailable. The overlapping 10000 W/m2K point is retained in the source transcription and averaged for fit. The 2-pixel digitisation sensitivity is a reading tolerance, not experimental uncertainty. `data/published_air.csv` is the existing archived pole table; only the 150 C pole pair is explicitly printed in the original prose. The other pole pairs are retained as archived values, not claimed to be individually printed in the conference paper.
 
-`model_order.py`: exploratory positive three-mode fits on the same primary windows, multiple coarse-grid starts and constrained refinement. AICc is a diagnostic, particularly near zero amplitudes or coincident poles. No three-mode estimate is qualified as an external response measurement. `publication_figures.py` creates vector PDFs and 450-dpi PNGs. Original photographs and private source archive are not distributed. All calculations concern sensor dynamic measurement, not qualification of a reactor protection system.
+`model_order.py`: exploratory positive three-mode fits on the same primary windows, multiple coarse-grid starts and constrained refinement. AICc is a diagnostic, particularly near zero amplitudes or coincident poles. No three-mode estimate is qualified as an external response measurement. `publication_figures.py` provides numerical plotting functions used by the unified publication workflow. Only retained R18 figure assets are exported to the submission artifact. Original photographs and private source archive are not distributed. All calculations concern sensor dynamic measurement, not qualification of a reactor protection system.

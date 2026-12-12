@@ -1,6 +1,6 @@
 """Paper-facing reproducibility driver; full calculation is the default."""
 from pathlib import Path
-import argparse, hashlib, json, os, subprocess, sys, time
+import argparse, hashlib, json, os, shutil, subprocess, sys, time
 
 ROOT = Path(__file__).resolve().parents[1]
 P = ROOT / "paper"
@@ -22,8 +22,10 @@ def main():
     env["OPENBLAS_NUM_THREADS"]="1"
     env["OMP_NUM_THREADS"]="1"
     env["MKL_NUM_THREADS"]="1"
-    out=P/"output"; out.mkdir(exist_ok=True)
-    (out/"execution.json").unlink(missing_ok=True)
+    out=P/"output"
+    # This directory contains generated artifacts only; prevent stale files.
+    if out.exists(): shutil.rmtree(out)
+    out.mkdir()
     if not a.plots_only:
         run("-m","unittest","-v","test_legacy.py","test_r8.py",cwd=R8)
         run("-m","unittest","-v","test_r9.py",cwd=R9)

@@ -30,15 +30,8 @@ u.to_csv(O/"external_candidate_uncertainty.csv",index=False)
 w=F[F.medium=="Water"]
 r=w.groupby(["rpm","H"],dropna=False).tau_s.agg(["count","mean","std","median","min","max"]).reset_index()
 r.to_csv(O/"water_repeat_dispersion.csv",index=False)
-# A campaign comparison is not an independent within-condition repeatability experiment.
-pd.read_csv(A/"air_campaigns.csv").to_csv(O/"air_campaign_dispersion.csv",index=False)
 # No invented sodium SD. Report explicitly missing instead of zero.
 s=F[F.medium=="Sodium"][["run_id","T","v"]].copy()
 s["condition_repeat_count"]=1;s["repeatability_sd_s"]=np.nan
 s.to_csv(O/"sodium_repeatability_not_established.csv",index=False)
-# Keep structural envelope separate; it is conditional on a hypothetical serial pole bound.
-pd.read_csv(A/"external_envelopes.csv").to_csv(O/"conditional_structural_envelopes.csv",index=False)
-pd.read_csv(B/"mc_external.csv").to_csv(O/"conditional_external_coverage.csv",index=False)
-pd.read_csv(A/"mc_coverage.csv").to_csv(O/"conditional_decay_coverage.csv",index=False)
-pd.read_csv(A/"channel.csv").to_csv(O/"timing_consistency_not_calibration.csv",index=False)
 print(u.groupby("medium")[["conditional_width_pct","scenario_width_pct"]].median().to_string())

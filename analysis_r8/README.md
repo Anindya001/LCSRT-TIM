@@ -1,10 +1,10 @@
 # LCSRT-TIM R8 — consolidated numerical analysis
 
-This directory is the authoritative candidate analysis for the TIM paper. The R7 baseline and curated data in the repository root remain intact. The input is the released 151,327-sample database (201 nonempty runs). `read_data` verifies the decompressed SHA-256, run counts, row uniqueness, finite samples and strictly increasing relative time within each run. The original private acquisition archive and photographs are not distributed here.
+This directory implements the effective-decay, channel, and detection calculations used in the R18 manuscript. The input is the released 151,327-sample database (201 nonempty runs). `read_data` verifies the decompressed SHA-256, run counts, row uniqueness, finite samples and strictly increasing relative time within each run. The original private acquisition archive and photographs are not distributed here.
 
 ## Reproduction
 
-From the repository root (Python 3.10+):
+From the repository root (Python 3.12):
 
 ```sh
 python -m pip install -r requirements.txt
@@ -29,4 +29,4 @@ The runner reads `../data/samples.csv` or `../data/samples.csv.xz`, writes `resu
 
 01 air protocol/ratio; 02 air campaigns; 03 water stirring/heating duration; 04 constrained water model comparison/profiles; 05 sodium intervals/scenarios; 06 alias and residual diagnostics; 07 projected detection and hidden bias; 08 MC coverage and oracle score power; 09 sampling and diameter sensitivity; 10 dimensionless thermal modes; 11 conditional hidden-mode bounds; 12 external-response scenario envelopes; 13 independently calibrated fitted-null score search. Each panel is generated from the CSV analysis or stated analytical model.
 
-`results/summary.json` is the first port of call for the main paper. `results/` preserves repeat-level values and diagnostics. `RESULTS.md` records the executed run's interpretation. The next manuscript revision must use the regenerated values and explicitly distinguish observed decay, thermal modal constants and external crossing.
+`results/summary.json` is the first port of call for the main paper. `results/` preserves repeat-level values and diagnostics. The submission workflow verifies the reported values and maps the retained figures to R18. Historical standalone plots can be generated locally; they are not checked into the submission branch.

@@ -1,41 +1,29 @@
-# R14 numerical crosswalk
+# R18 publication crosswalk
 
-The following outputs have the manuscript's figure numbering and panel order. The vector PDFs are intended for full available text width (approximately 7.15 in for IEEE double-column); PNGs are for visual inspection. Source-table names retain their numerical provenance. Supplementary numbering follows R14, not the earlier R13 numbering.
+The public workflow regenerates the **17 numerical figures** used in the 8-page article and 16-page supplement. Output PDFs and PNG previews are in `paper/output/figures/`; the PDF names match the Overleaf package. Historical internal stems are not retained in the publication output. The fresh run writes its own checksum manifest. Plots reproduce the numerical content of R18; PDF metadata and rendering details can differ from the locally prepared manuscript artwork.
 
-| R14 | Output stem | Source |
+| Figure | PDF | Content |
 |---|---|---|
-| Fig. 1–2 | Not generated | Experimental photograph/schematic and thermal network in manuscript package |
-| Fig. 3 | r13-03_measured_transients | data/samples.csv.xz; R8 air_crossings, fits, traces |
-| Fig. 4 | r13-02_air_indicon | R9 air_comparison; published INDICON values only in panel a |
-| Fig. 5 | heat_transfer | R9 fem_model_comparison and analytical two-node reduction |
-| Fig. 6 | 05_sodium | R8 fits (absolute-window convention) |
-| Fig. 7 | r9-10_response_uncertainty | R9 reconstruction, base-workbook air subset and screen-passing records |
-| Fig. 8 | bounds_acquisition | Analytical serial step and R9 measurement_requirements, fixed beta=0.1 |
-| S1–S4 | Not generated | Documentary or schematic assets |
-| S5 | r9-01_excitation | R9 historical_excitation and summary |
-| S6 | Not generated | Original COMSOL images |
-| S7 | r13-08_fem_indicon | R9 historical_fem_air; analytical exact crossing and tail approximation |
-| S8 | 09_sampling_diameter | R8 sampling_sensitivity, diameter_sensitivity |
-| S9 | 10_thermal_rom | R8 rom |
-| S10 | 11_identifiability | R8 analytical hidden-mode envelopes |
-| S11 | 07_detect_bias | R8 detection, hidden_bias |
-| S12 | 02_air_campaigns | R8 air_crossings, air_campaigns |
-| S13 | 01_air | R8 air_summary, air_ratios |
-| S14 | r9-09_model_order | R9 model_order_3, air_three_mode_comparison |
-| S15 | 03_water | R8 fits, fit_sensitivity, water_summary |
-| S16 | 04_water_models | R8 water_models, water_profiles |
-| S17 | 06_channel | R8 traces, channel |
-| S18 | r9-05_model_adequacy | R9 reconstruction |
-| S19 | 08_monte_carlo | R8 mc_coverage, hidden_power |
-| S20 | 13_fitted_search | R8 mc_fitted_search |
-| S21 | r9-06_uncertainty_implications | R9 mc_external, response_implications |
-| S22 | r9-07_measurement_requirements | R9 measurement_requirements |
-| S23 | 12_external_envelopes | R8 external_envelopes, fits |
+| 3 | `fig03.pdf` | Representative transients and water dependence |
+| 4 | `fig04.pdf` | Historical and present air group comparison |
+| 5 | `fig05.pdf` | Historical COMSOL sweep and coupled thermal modes |
+| 6 | `fig06.pdf` | High-conductance criterion and sodium observations |
+| 7 | `fig07.pdf` | Conditional precision and model sensitivity |
+| 8 | `fig08.pdf` | Hidden-pole bound and acquisition design |
+| S4 | `figS04.pdf` | Heating feasibility and empirical law |
+| S6 | `figS06.pdf` | Historical FEM air comparison and exact crossing |
+| S7 | `figS07.pdf` | Sampling and diameter sensitivity |
+| S8 | `figS08.pdf` | Detection threshold and omitted-mode bias |
+| S9 | `figS09.pdf` | Air campaign variation |
+| S10 | `figS10.pdf` | Three-mode diagnostic |
+| S11 | `figS11.pdf` | Water likelihood and model comparison |
+| S12 | `figS12.pdf` | Sodium channel and residual diagnostics |
+| S13 | `figS13.pdf` | Conditional Monte Carlo coverage and power |
+| S14 | `figS14.pdf` | Fitted-null candidate search |
+| S15 | `figS15.pdf` | Conditional structural envelopes |
 
-## Table crosswalk
+Main Figures 1 and 2, Supplement Figures S1–S3 and S5 are documentary assets or inline schematics in the separate manuscript package. They are not numerical outputs. No private photographs or original COMSOL solver files are released here.
 
-Main Table I: data/runs.csv and samples. Main Table II: R8 uncertainty_layers, fits, channel; R9 reconstruction and measurement_requirements. Main Table III: R9 reconstruction (identified, reportable, all_scenarios_identified). Supplement S1: dataset composition; S2: historical_fem_air; S3: R8 air_summary and air_ratios; S4: R9 air_comparison; S5: R8 water_summary; S6: R8 fits and fit_sensitivity; S7: R9 sodium_comparison joined to R8 fits; subsequent simulation tables: R8 mc_coverage, mc_fitted_search and R9 mc_external. All are generated from the same data or stipulated models.
+## Tables
 
-R14's setup and archival image assets remain in the separate manuscript package pending publication permission. The figure export is a numerical reproduction, not a claim that all older LaTeX artwork is pixel-identical.
-
-All stems are the literal R14 LaTeX asset names in `paper/output/figures/`, so generated PDFs can replace their corresponding assets without editing LaTeX. Documentary and schematic assets are excluded. R8/R9 diagnostic plots retain the same source values and conventions; editorial labels may differ.
+The one-mode and external-crossing tables are distinct, not duplicate estimators. Main Table I uses the released data and run register; Tables II–III use the fit, reconstruction, uncertainty and acquisition-design tables. Supplementary tables draw on `analysis_r8/results/`, `analysis_r9/results/`, and the sodium internal-limit and uncertainty outputs in `paper/output/`. The ROM and historical FEM comparison are reproduced from the digitised points; no new COMSOL simulation is implied.

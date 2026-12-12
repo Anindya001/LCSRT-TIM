@@ -1,0 +1,32 @@
+name: Reproduce TIM R14
+on:
+  push:
+    branches: [paper-r14]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned numerical dependencies
+        run: python -m pip install -r analysis_r8/requirements-lock.txt
+      - name: Verify existing committed tables and redraw
+        run: python paper/reproduce.py --plots-only
+      - name: Full fresh analysis
+        run: python paper/reproduce.py
+      - name: Upload numerical reproduction
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TIM-R14-reproduction
+          path: |
+            paper/output/
+            analysis_r8/results/
+            analysis_r9/results/
+          retention-days: 90

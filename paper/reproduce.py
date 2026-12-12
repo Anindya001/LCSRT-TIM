@@ -32,6 +32,7 @@ def main():
         run("model_order.py",cwd=R9)
     run(str(P/"verify.py"))
     run(str(P/"uncertainty.py"))
+    run(str(P/"sodium_limit.py"))
     run(str(P/"plot_figures.py"))
     files=sorted(f for f in out.rglob("*") if f.is_file() and f.name not in {"execution.json","SHA256SUMS"})
     digest="".join(hashlib.sha256(f.read_bytes()).hexdigest()+"  "+f.relative_to(out).as_posix()+"\n" for f in files)

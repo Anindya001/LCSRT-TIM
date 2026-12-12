@@ -1,0 +1,16 @@
+# Internal thermal transport limit in sodium
+
+The hypothesis originates in the M.Tech. presentation, slides 19, 25–28 and 33–35. The original lumped additive relation is made exact for the **mean** step response of the coupled two-node model:
+`mean = Cj/g + (Cj+Cs)/(hA)`. The 63.2% crossing is computed separately. With eta=hA/g, chi=Cs/Cj, tau0=Cj/g, the mean is tau0[1+(1+chi)/eta]. The fractional sensitivity of the mean to h is -(1+chi)/(eta+1+chi), tending to zero at high eta. The slow pole tends to tau0; the fast pole tends to Cs/(hA), and the external crossing tends to tau0. For a given fractional tolerance e, eta >= (1+chi)/e suffices for the mean; the exact crossing tolerance is calculated independently. For chi=1, a crossing within 5% of the internal limit requires eta >=40.2342. With an illustrative tau0=250 ms, the fast pole is about 6.06 ms there, well below the archived 31 ms sample spacing. This is an illustrative calculation, not an inference of eta in sodium.
+
+## Evidence
+
+From the twelve committed R8 effective fits: through 6 m/s, the ten-condition mean is 247.76 ms, SD 6.47 ms and span 22.39 ms (9.04% of the mean). Through 5 m/s the eight-condition mean is 249.77 ms, SD 4.76 ms and span 14.05 ms (5.63%). All twelve individual model-scenario ranges have a common intersection approximately 239.40–246.09 ms. Their conditional within-record 95% intervals do **not** have a common intersection across both temperatures (through 6 m/s the maximum lower limit is 249.18 ms and minimum upper limit 247.95 ms). Neither intersection is a simultaneous statistical test or an equivalence bound. The scenario overlap supports compatibility with a common effective scale under model sensitivity, not proof of constant response. The 7 m/s observations are retained: their primary estimates differ substantially, but ranges are broad. No local film coefficient, common specimen equivalence, independently calibrated switching delay, or within-condition sodium replication is available.
+
+The historical COMSOL digitisation is consistent with saturation at increasing h. Its fitted asymptotes (~0.335 s additive and ~0.328 s ROM) cannot be equated to the approximately 0.25 s experimental sodium decay. This is a model-dependent comparison; there is no independent calibration of h or g.
+
+## Manuscript wording
+
+High sodium heat transfer offers a physically motivated explanation for the weak velocity dependence of the effective decay over the investigated conditions. In the internal-transport limit, the surface contribution vanishes and the external response approaches a first-order internal scale. The observations are compatible with, but do not prove, this limit: failure to resolve a second mode cannot distinguish a negligible fast pole from insufficient excitation or acquisition resolution. Changes in internal contact or ageing may still alter the response. The data cannot establish an installation-independent or flow-independent response, or demonstrate a safety timing-budget margin.
+
+Run `python paper/sodium_limit.py` to regenerate both CSV tables and the supporting two-panel figure. The full reproduction driver invokes this module automatically. No external acceptance tolerance is assumed; 5% and 10% are illustrative design criteria.

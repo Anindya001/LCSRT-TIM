@@ -1,0 +1,34 @@
+check,actual,expected,tolerance,passed
+curated sample digest,1.0,1.0,0.0,True
+samples,151327.0,151327.0,0.0,True
+nonempty records,201.0,201.0,0.0,True
+LCSR fits,131.0,131.0,0.0,True
+external records,70.0,70.0,0.0,True
+alternative fits,753.0,753.0,0.0,True
+Air records,88.0,88.0,0.0,True
+Air identified,88.0,88.0,0.0,True
+Air reportable,88.0,88.0,0.0,True
+Air all_scenarios_identified,87.0,87.0,0.0,True
+Water records,31.0,31.0,0.0,True
+Water identified,17.0,17.0,0.0,True
+Water reportable,16.0,16.0,0.0,True
+Water all_scenarios_identified,4.0,4.0,0.0,True
+Sodium records,12.0,12.0,0.0,True
+Sodium identified,0.0,0.0,0.0,True
+Sodium reportable,0.0,0.0,0.0,True
+Sodium all_scenarios_identified,0.0,0.0,0.0,True
+air one-mode group RMS s,17.69968179863496,17.7,0.015,True
+air two-mode group RMS s,13.064215086754475,13.06,0.015,True
+air two-mode mean absolute relative %,28.55460451517915,28.6,0.1,True
+air third-mode diagnostic AICc,87.0,87.0,0.0,True
+static water median ms,702.6105575072951,702.6,0.1,True
+600 rpm water median ms,283.1669513704639,283.2,0.1,True
+sodium ten-condition mean ms,247.75550425087988,247.8,0.1,True
+sodium ten-condition SD ms,6.465633382049072,6.5,0.1,True
+air scenario width %,13.547366901783569,13.5,0.15,True
+air bootstrap width %,3.3309981898385335,3.3,0.15,True
+additive FEM LOO RMS ms,27.883860397547963,27.88,0.1,True
+two_node FEM LOO RMS ms,46.80112561656073,46.8,0.1,True
+fixed-ratio threshold 8 samples,15.73961869562643,15.74,0.015,True
+fixed-ratio threshold 32 samples,4.160321411331247,4.16,0.015,True
+fixed-ratio threshold 64 samples,2.6975881915419917,2.7,0.015,True

@@ -1,6 +1,9 @@
 __pycache__/
-*.py[cod]
+*.pyc
 .venv/
-analysis_r8/figures/
-analysis_r9/figures/
-paper/output/
+figures/
+data/detection.csv
+data/traces.csv
+data/water_profiles.csv
+data/air_250.csv
+data/rom_histories.csv

@@ -1,0 +1,231 @@
+{
+  "seed": 20261215,
+  "grid": {
+    "n": 113,
+    "dt_s": 0.0312,
+    "slow_s": 0.25267045021487905,
+    "assumed_delay_s": 0.0312,
+    "sigma_K": 0.1284924917916971,
+    "slow_cutoff_K": 5,
+    "fast_cutoff_K": 2
+  },
+  "checks": 113000,
+  "violations": 0,
+  "maxViolation": 0,
+  "calibration": {
+    "n_per_null": 1500,
+    "quantile": 0.96,
+    "critical": 2.481167586694898,
+    "independent_n_per_null": 3000,
+    "nominal_null": {
+      "rate": 0.03166666666666667,
+      "ci": [
+        0.025974871670433993,
+        0.03855631663562126
+      ]
+    },
+    "max_evaluation_null": 0.033,
+    "note": "Calibration over seven specified null means; not uniform over continuous null family."
+  },
+  "np_trials": 30000,
+  "results": [
+    {
+      "beta": 0.02,
+      "fast_ms": 5.053409004297581,
+      "cutoff_fast_K": 2,
+      "first_fast_K": 0.004165567131720513,
+      "witness_tau_ms": 252.56924177949637,
+      "d_witness": 0.02513909490762868,
+      "d_explicit": 2.1387647863262234,
+      "d_analytic": 95.82524509798213,
+      "power_upper": 0.05264679830584673,
+      "np_power": 0.0511,
+      "np_ci": [
+        0.048665199350210006,
+        0.05364974798858167
+      ],
+      "np_null": 0.05103333333333333,
+      "score_power": 0.033666666666666664,
+      "score_ci": [
+        0.02778532646710436,
+        0.040740746444049576
+      ],
+      "score_null": 0.03233333333333333,
+      "score_null_ci": [
+        0.026577655785117116,
+        0.0392851607226377
+      ],
+      "order_ok": true
+    },
+    {
+      "beta": 0.1,
+      "fast_ms": 25.267045021487906,
+      "cutoff_fast_K": 2,
+      "first_fast_K": 0.5817800492903632,
+      "witness_tau_ms": 235.98526533292846,
+      "d_witness": 2.9341409093228017,
+      "d_explicit": 25.91017076013267,
+      "d_analytic": 399.35130311274855,
+      "power_upper": 0.9013508194157412,
+      "np_power": 0.9,
+      "np_ci": [
+        0.8965538609322166,
+        0.9033437132813797
+      ],
+      "np_null": 0.049966666666666666,
+      "score_power": 0.735,
+      "score_ci": [
+        0.718914095089144,
+        0.7504848460099529
+      ],
+      "score_null": 0.030666666666666665,
+      "score_null_ci": [
+        0.025072069611626606,
+        0.037461676391879285
+      ],
+      "order_ok": true
+    },
+    {
+      "beta": 0.25,
+      "fast_ms": 63.16761255371976,
+      "cutoff_fast_K": 2,
+      "first_fast_K": 1.2204543145376021,
+      "witness_tau_ms": 215.2746543518358,
+      "d_witness": 3.755499789225725,
+      "d_explicit": 15.643748394358425,
+      "d_analytic": 82.54254589264725,
+      "power_upper": 0.9825986935789051,
+      "np_power": 0.9832,
+      "np_ci": [
+        0.9816825823536414,
+        0.9845936872963826
+      ],
+      "np_null": 0.05163333333333334,
+      "score_power": 0.918,
+      "score_ci": [
+        0.9076393346934358,
+        0.9272915477721918
+      ],
+      "score_null": 0.029666666666666668,
+      "score_null_ci": [
+        0.02417098576244278,
+        0.036365317938513775
+      ],
+      "order_ok": true
+    },
+    {
+      "beta": 0.5,
+      "fast_ms": 126.33522510743953,
+      "cutoff_fast_K": 2,
+      "first_fast_K": 1.5623407531890103,
+      "witness_tau_ms": 218.85885848953197,
+      "d_witness": 1.6380423692866128,
+      "d_explicit": 4.995226978059066,
+      "d_analytic": 11.069524574951789,
+      "power_upper": 0.4972827057007472,
+      "np_power": 0.5038333333333334,
+      "np_ci": [
+        0.49817544233368793,
+        0.5094902427525256
+      ],
+      "np_null": 0.04926666666666667,
+      "score_power": 0.25,
+      "score_ci": [
+        0.23483144720821397,
+        0.26580797715444887
+      ],
+      "score_null": 0.033,
+      "score_null_ci": [
+        0.027181147525451865,
+        0.040013297184002525
+      ],
+      "order_ok": true
+    },
+    {
+      "beta": 0.8,
+      "fast_ms": 202.13636017190325,
+      "cutoff_fast_K": 2,
+      "first_fast_K": 1.7139419130212652,
+      "witness_tau_ms": 238.26464612577414,
+      "d_witness": 0.2149919626568901,
+      "d_explicit": 0.5794168943759223,
+      "d_analytic": 0.7402175234466242,
+      "power_upper": 0.07637840886959923,
+      "np_power": 0.07686666666666667,
+      "np_ci": [
+        0.07390623204118595,
+        0.07993545070319823
+      ],
+      "np_null": 0.0496,
+      "score_power": 0.030666666666666665,
+      "score_ci": [
+        0.025072069611626606,
+        0.037461676391879285
+      ],
+      "score_null": 0.029666666666666668,
+      "score_null_ci": [
+        0.02417098576244278,
+        0.036365317938513775
+      ],
+      "order_ok": true
+    },
+    {
+      "beta": 0.95,
+      "fast_ms": 240.03692770413508,
+      "cutoff_fast_K": 2,
+      "first_fast_K": 1.7562259850071211,
+      "witness_tau_ms": 249.05784454583153,
+      "d_witness": 0.012089490044932977,
+      "d_explicit": 0.031591417062517425,
+      "d_analytic": 0.0333866259435797,
+      "power_upper": 0.05125929409867891,
+      "np_power": 0.05023333333333333,
+      "np_ci": [
+        0.047818727264293856,
+        0.052763108663701694
+      ],
+      "np_null": 0.049,
+      "score_power": 0.034666666666666665,
+      "score_ci": [
+        0.028692841126501292,
+        0.041830674087201994
+      ],
+      "score_null": 0.026333333333333334,
+      "score_null_ci": [
+        0.021180915850328733,
+        0.03269724684213
+      ],
+      "order_ok": true
+    }
+  ],
+  "toneCheck": {
+    "raw_sigma_K": 0.1284924917916971,
+    "tone_sigma_K": 0.08528775714398315,
+    "noise_ratio": 0.6637567374928458,
+    "raw_threshold_K": 0.8097675588734174,
+    "tone_fixed_sigma_threshold_K": 0.8137633584838431,
+    "tone_reduced_sigma_threshold_K": 0.5401409119184569,
+    "archived_raw_threshold_K": 0.802420535267099,
+    "archived_tone_threshold_K": 0.5405114718687893
+  },
+  "asym": [
+    {
+      "gap": 0.02,
+      "d": 0.0018941733549531924
+    },
+    {
+      "gap": 0.01,
+      "d": 0.0004702535357426518
+    },
+    {
+      "gap": 0.005,
+      "d": 0.00011715475566169389
+    },
+    {
+      "gap": 0.0025,
+      "d": 0.000029237772390442957
+    }
+  ],
+  "slope": 4.011727443256062,
+  "limitations": "Synthetic Gaussian transient on representative uniform SODIUM-160 grid, not raw-record reanalysis. Feasible one-mode witness yields rigorous upper bound, not certified exact minimum. NP tests are simple-hypothesis oracle checks; refitted score test is grid approximation and finite-null calibrated only."
+}

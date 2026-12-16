@@ -13,7 +13,7 @@ python -m pip install -r requirements.txt
 python reproduce.py
 ```
 
-The workflow checks the archived sample digest, repeats the primary experimental fits, recalculates the Section IV local thresholds on all 12 sodium records (1336 timestamps), repeats the supporting conditionally calibrated detection simulations and checks the reported numerical values. Numerical figure panels are saved under `figures/`; new Section IV intermediate results are under `generated/acquisition/`. For a shorter deterministic check, run `python reproduce.py --thresholds-only`.
+The workflow checks the archived sample digest, repeats the primary experimental fits, recalculates the Section IV local thresholds on all 12 sodium records (1336 timestamps), repeats the supporting conditionally calibrated detection simulations and checks the reported numerical values. The complete workflow is run by GitHub Actions on push; see the Actions tab for its actual execution status. Numerical figure panels are saved under `figures/`; new Section IV intermediate results are under `generated/acquisition/`. For a shorter deterministic check, run `python reproduce.py --thresholds-only`.
 
 The released bootstrap, model-sensitivity and historical Monte Carlo tables remain archived inputs; the default workflow verifies their reported summaries, but does not claim to rerun all original ensembles. The original estimator and full earlier workflow are retained in [the immutable source snapshot](https://github.com/Anindya001/LCSRT-TIM/tree/ae384dd0ff268b081aa636e5c7a91e22e79966de). The previous numerical release and one-sample-delay analysis remain on `submission-r26` and `modal-resolution-validation` respectively. They do not define the present acquisition assumptions.
 

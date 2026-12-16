@@ -74,7 +74,10 @@ def external_increment(beta):
 
 def deterministic():
     rows=[]; records=[]
-    ratios=np.unique(np.r_[np.geomspace(.02,.95,61),.02,.04,.05,.1,.25,.5,.8,.95,1-np.exp(-.05)])
+    grid=np.geomspace(.02,.95,61)
+    grid[0],grid[-1]=.02,.95
+    ratios=np.unique(np.r_[grid,.02,.04,.05,.1,.25,.5,.8,.95,1-np.exp(-.05)])
+    assert len(ratios)==68
     # Explicitly retain the plotted endpoints, independent of round-off in geomspace.
     for id,t,y,freq in load():
         C=unit(np.ones(len(t)));rss,A,mu,resid,tau=closest(t,y,[C]);sd=np.sqrt(rss/(len(t)-3))
@@ -90,6 +93,7 @@ def deterministic():
     R=pd.DataFrame(rows);R.to_csv(OUT/'record_thresholds.csv',index=False)
     S=R.groupby(['beta','relay_settling_ms']).agg(median_K=('cutoff_threshold_K','median'),min_K=('cutoff_threshold_K','min'),max_K=('cutoff_threshold_K','max'),external_increment_pct=('relative_external_increment_pct','first')).reset_index().rename(columns={'relay_settling_ms':'delay_ms'})
     S.to_csv(OUT/'record_threshold_summary.csv',index=False)
+    assert len(R)==2448 and len(S)==204
     design=[]
     for fs in (16,32,64,128,256):
         t=np.arange(int(np.floor(1.25*fs))+1)/fs

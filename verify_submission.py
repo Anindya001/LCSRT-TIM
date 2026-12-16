@@ -79,7 +79,7 @@ for rid,expect in [('WATER-172',False),('WATER-185',True),('WATER-197',True)]:
     z=p[p.run_id==rid].sort_values('slow_s')
     check('Water profile at upper domain '+rid,bool(z.iloc[-1].diagnostic_lr<=3.84146),expect)
 # Experimental-only water model and manuscript sodium full-range contrast.
-from validation.water_rom import analyse, trend, fit_trend, invariant, rms
+from validation.water_rom import analyse, trend, fit_trend, invariant, rms, heating_feasibility
 water,selected,p,t0,k,chi=analyse()
 n=water.rpm.to_numpy(); med=water['median'].to_numpy()
 check('Water empirical parameters',[p[0]*1000,p[1]*1000,p[2]],[223.8,474.8,90.6],.06)
@@ -96,6 +96,10 @@ beta=selected.fast.to_numpy()/selected.slow.to_numpy();u=t0/selected.slow.to_num
 pr=beta**2*(1-u)/(u-beta);obs=selected.amp_fast/selected.amp_slow
 check('Water junction-only cut-off ratio range',[min(pr),max(pr)],[.1147404,.2594268],1e-6)
 check('Water fitted amplitude ratio range',[min(obs),max(obs)],[.6787657,1.1613318],1e-6)
+limits,lower,upper=heating_feasibility(selected)
+check('Water finite heating duration',selected.H.to_numpy(),[60.,60.,60.,60.])
+check('Water common internal-time necessary bounds (ms)',1000*np.array([lower,upper]),[185.897373,166.298062],1e-5)
+check('Water nominal infeasibility gap (ms)',1000*(lower-upper),19.599311,1e-5)
 f=read('flow_tests');z=f[(f.v_min==0)&(f.v_max==7)&(f.temperature=='common')]
 h=z[z.fit=='ms'].iloc[0]
 check('7-to-0 m/s contrast and nominal interval',[-h.change_ms,-h.hi95,-h.lo95],[50.9,-5.8,107.6],.05)

@@ -37,6 +37,30 @@ def analyse():
                        selected.fast.to_numpy()+selected.slow.to_numpy())
     return water,selected,p,t0,k,chi
 
+
+def heating_feasibility(selected):
+    """Nominal necessary condition for a shared internal time scale.
+
+    For positive measured amplitude ratios, junction-only heating maximises
+    the ratio over alpha in [0,1]. Finite heating is accounted for;
+    neglecting nonnegative acquisition delay gives a conservative bound.
+    This is not a statistical rejection or physical parameter calibration.
+    """
+    z=selected.copy()
+    fast=z.fast.to_numpy(float)
+    slow=z.slow.to_numpy(float)
+    H=z.H.to_numpy(float)
+    beta=fast/slow
+    R=z.amp_fast.to_numpy(float)/z.amp_slow.to_numpy(float)
+    assert np.all((fast>0)&(slow>fast)&(H>0)&(R>0))
+    factor=-np.expm1(-H/fast)/-np.expm1(-H/slow)
+    Rprime=R/factor
+    upper=slow*(beta**2+Rprime*beta)/(Rprime+beta**2)
+    lower=float(fast.max())
+    common_upper=float(upper.min())
+    return pd.DataFrame(dict(run_id=z.run_id,finite_heating_factor=factor,
+                             ratio=R,tau0_lower_s=fast,tau0_upper_s=upper)),lower,common_upper
+
 if __name__=="__main__":
     water,z,p,t0,k,chi=analyse()
     n=water.rpm.to_numpy();med=water['median'].to_numpy()
@@ -49,3 +73,9 @@ if __name__=="__main__":
     print('Invariant tau0 kappa chi:',t0,k,chi,'RMS ms:',1000*rms(S-t0-k*P))
     print('Leave-one-record-out intercept range ms:',1000*min(ii),1000*max(ii))
     print(pd.DataFrame({'run_id':z.run_id,'cutoff_ratio':pr,'first_sample_ratio':z.amp_fast/z.amp_slow}).to_string(index=False))
+
+    limits,lower,upper=heating_feasibility(z)
+    print(limits.to_string(index=False))
+    print('Common tau0 strict lower and upper limits (ms):',1000*lower,1000*upper)
+    print('Nominal infeasibility gap (ms):',1000*(lower-upper))
+    assert lower>upper

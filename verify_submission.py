@@ -26,6 +26,11 @@ for k,val in [('one',17.70),('tail',13.43),('exact',13.06)]:
     check('Forward-plunge RMS '+k,np.sqrt(np.mean((a[k]-a.plunge_median)**2)),val,.005)
 check('Air forward relative differences',[np.mean(abs(a.error_one_pct)),np.mean(abs(a.error_exact_pct))],[40.1,28.6],.06)
 check('Air 250 C crossing medians',a.loc[a['T']==250,['lcsr_240','reverse_240','plunge_240']].values[0],[28.1,41.2,53.0],.05)
+# Reverse-plunge comparison uses independent full-record medians.
+rv=read('air_crossings').query("protocol=='Reverse plunge'").groupby('T').crossing_s.median()
+z=a.set_index('T').join(rv.rename('reverse_full'))
+check('Reverse-plunge RMS differences',[np.sqrt(np.mean((z[k]-z.reverse_full)**2)) for k in ['one','exact']],[12.84,18.40],.005)
+check('Reverse-plunge mean absolute relative differences',[100*np.mean(abs(z[k]/z.reverse_full-1)) for k in ['one','exact']],[33.9,38.8],.05)
 check('Air signed two-mode differences',[a.error_exact_pct.min(),a[a['T']>=250].error_exact_pct.max()],[-34.9,-17.8],.05)
 w=read('water_summary').set_index('rpm')
 check('Water median electrical decays',1000*w.loc[[0,600,1000],'median'],[702.6,283.2,276.0],.05)
@@ -52,4 +57,18 @@ a=read('submission/sampling_design')
 check('Worst-case design thresholds',a[(a.delay_ms==10)&a.sampling_Hz.isin([32,128,256])].cutoff_amplitude_over_noise,[6.73,4.54,3.44],.005)
 q=read('submission/fixed_delay_summary')
 check('Nominal delay finite-amplitude validation counts',q[(q.delay_ms==5)&q.beta.isin([.5,.8,.95])].records_upper_below_0p8,[12,12,12])
+cv=read('mc_coverage').query('block==5')
+check('Archived conditional coverage range',100*np.array([cv.coverage.min(),cv.coverage.max()]),[91.3,93.5],1e-6)
+z=read('model_order_3').query("medium=='Air'")
+check('Air AICc reduction exceeding 10',(z.delta_aicc_3_vs_2>10).sum(),87)
+m=read('air_three_mode_comparison').merge(a,on='T')
+check('Three-mode RMS difference',np.sqrt(np.mean((m.three_candidate_median-m.plunge_median)**2)),427.4,.05)
+check('FEM limiting response times',[__import__('json').loads((D/'data/model_summary.json').read_text())['fem'][k]['parameters'][0] for k in ['two_node','additive']],[.328,.335],.0005)
+# Check newly generated values when available, rather than only published reference tables.
+g=D/'generated'/'acquisition'
+if (g/'reference_fits.csv').exists():
+    z=pd.read_csv(g/'reference_fits.csv').set_index('record')
+    q=z.loc['SODIUM-160']
+    check('Reference time scale and local first-sample thresholds',[q.tau_reference_ms,q.first_sample_threshold_K,q.tone_same_sd_K,q.tone_reduced_sd_K],[252.67,.802,.807,.540],.005)
+    check('Reference sampling count',z.n.sum(),1336)
 print(f'{count} manuscript-alignment checks passed.')

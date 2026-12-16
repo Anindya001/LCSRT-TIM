@@ -111,7 +111,7 @@ for j,v in enumerate(rpm):
     z=w[w.rpm==v].tau_s.values*1000
     b.scatter(j+np.linspace(-.15,.15,len(z))*(len(z)>1),z,color=B,s=10)
     b.hlines(np.median(z),j-.33,j+.33,color=R,lw=1.8)
-b.set(xticks=range(10),xticklabels=[str(int(v)) for v in rpm],xlabel='Impeller speed (rpm)',ylabel='Effective decay (ms)',ylim=(230,835),xlim=(-.6,9.6))
+b.set(xticks=range(len(rpm)),xticklabels=[str(int(v)) for v in rpm],xlabel='Impeller speed (rpm)',ylabel='Effective decay (ms)',ylim=(230,835),xlim=(-.6,9.6))
 b.tick_params(axis='x',labelsize=7.6,labelrotation=48,pad=1)
 b.legend(handles=[Line2D([],[],color=B,marker='o',ls='',label='Record'),Line2D([],[],color=R,lw=1.8,label='Median')],loc='upper right')
 for j,(k,z) in enumerate(rom.groupby('chi')):
@@ -133,30 +133,6 @@ for j,i in enumerate(['SODIUM-166','SODIUM-167','SODIUM-169']):
     a.scatter(z.t_s,z.y_C-baseline,s=3.6,color=cols[j],marker=marks[j],alpha=.72)
     a.plot(z.t_s,z.fit_C-baseline,color=cols[j],ls=styles[j],label=f'{row.v:.0f} m/s')
 a.set(xlabel='Time from first sample (s)',ylabel='Excess over baseline (K)',xlim=(-.03,1.5),ylim=(-.8,10));a.legend()
-for ax in [b,c]:
-    ax.set(xscale='log',xlim=(.1,100),xlabel=r'Conductance ratio $\eta=hA/g$')
-    ax.set_xticks([.1,1,10,100],['0.1','1','10','100'])
-z=read('rom_ramp')
-d.fill_between(z.eta_end.to_numpy(),z.added_ms.to_numpy(),z.upper_added_ms.to_numpy(),color='#e4eff4')
-d.plot(z.eta_end,z.added_ms,c=B,label='Gradual fall')
-d.plot(z.eta_end,z.upper_added_ms,c=R,ls='--',label='Immediate fall')
-d.set(xscale='log',xlim=(108,4.45),ylim=(-4,104),xlabel=r'Final conductance ratio $\eta_1$',ylabel='Added delay (ms)')
-d.set_xticks([100,50,20,10,5],['100','50','20','10','5'])
-for end,xx,yy in [(50,50,20),(5,19,42)]:
-    v=float(z.loc[z.eta_end==end,'added_ms'].iloc[0])
-    d.scatter(end,v,color=B,s=15,zorder=4)
-    d.annotate(f'{v:.2f}',(end,v),xytext=(xx,yy),ha='center',va='center',color=B,fontsize=8.6,arrowprops=dict(arrowstyle='-',color=B,lw=.7))
-d.legend(loc='upper left',fontsize=7.8,handlelength=1.5)
-save(5)
-a,b,c=panels(['Approach to the internal limit','Sodium through 6 m/s','At 7 m/s'],2.33,[1.12,1.21,.64])
-for j,(k,z) in enumerate(rom.groupby('chi')):
-    z=z[z.eta>=1]
-    a.plot(z.eta,(z.t63-1)*100,c=cols[j],ls=styles[j],label=rf'$\chi={k:g}$')
-ref(a,5);ref(a,10)
-a.plot(40.2342,5,'o',mfc='white',mec=R,ms=5)
-logticks(a,'x',[1,3,10,30,100]);logticks(a,'y',[1,5,10,50,100,500])
-a.set(xlabel=r'Conductance ratio $\eta=hA/g$',ylabel=r'Excess over $\tau_0$ (%)',ylim=(.9,750),xlim=(1,113))
-a.legend(loc='upper right',fontsize=7.5,handlelength=1.3,labelspacing=.14)
 for ax in [b,c]:
     ax.axhspan(239.4,246.09,color='#E3F1EB',zorder=0)
     for j,(k,z) in enumerate(na.groupby('T')):

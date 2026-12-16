@@ -63,7 +63,6 @@ z=read('model_order_3').query("medium=='Air'")
 check('Air AICc reduction exceeding 10',(z.delta_aicc_3_vs_2>10).sum(),87)
 m=read('air_three_mode_comparison').merge(a,on='T')
 check('Three-mode RMS difference',np.sqrt(np.mean((m.three_candidate_median-m.plunge_median)**2)),427.4,.05)
-check('FEM limiting response times',[__import__('json').loads((D/'data/model_summary.json').read_text())['fem'][k]['parameters'][0] for k in ['two_node','additive']],[.328,.335],.0005)
 # Check newly generated values when available, rather than only published reference tables.
 g=D/'generated'/'acquisition'
 if (g/'reference_fits.csv').exists():
@@ -71,18 +70,7 @@ if (g/'reference_fits.csv').exists():
     q=z.loc['SODIUM-160']
     check('Reference time scale and local first-sample thresholds',[q.tau_reference_ms,q.first_sample_threshold_K,q.tone_same_sd_K,q.tone_reduced_sd_K],[252.67,.802,.807,.540],.005)
     check('Reference sampling count',z.n.sum(),1336)
-# Physical reference model and restored water-profile evidence.
-fem=__import__('json').loads((D/'data/model_summary.json').read_text())['fem']
-tau0,g_over_A,chi=fem['two_node']['parameters']
-check('FEM model capacitance and conductance ratios',[chi,g_over_A/1000],[1.44,2.17],.005)
-check('FEM leave-one-out errors (ms)',[1000*fem[k]['loo_rmse'] for k in ['two_node','additive']],[46.8,27.9],.05)
-beta_max=(np.sqrt(1+chi)-1)/(np.sqrt(1+chi)+1)
-check('FEM-fit maximum time-constant ratio',beta_max,.219,.0005)
-eta=read('fem_model_comparison').h_W_m2K.to_numpy()/g_over_A
-B=1+(1+chi)/eta
-slow=(B+np.sqrt(B*B-4*chi/eta))/2
-fast=1000*tau0*chi/(eta*slow)
-check('FEM-model fast time-constant range (ms)',[fast.min(),fast.max()],[16,178],.5)
+# Water profile diagnostics.
 water=read('water_models').query("cov=='iid'")
 improved=water.delta_aicc>10
 check('Water AICc improvement and upper-profile-boundary counts',[improved.sum(),(improved&water.upper_hit).sum()],[28,9])
@@ -90,9 +78,26 @@ p=read('water_profiles').query("cov=='iid'")
 for rid,expect in [('WATER-172',False),('WATER-185',True),('WATER-197',True)]:
     z=p[p.run_id==rid].sort_values('slow_s')
     check('Water profile at upper domain '+rid,bool(z.iloc[-1].diagnostic_lr<=3.84146),expect)
-r=1.5/2.0
-check('Conditional 1.5-mm internal time scale (ms)',1000*tau0*r**2,185,.5)
-dr=read('submission/diameter_rom')
-q=dr[(dr.diameter_mm==1.5)&dr.h_W_m2K.isin([20000,60000])].sort_values('h_W_m2K')
-check('Conditional diameter ROM external crossings (ms)',1000*q.t63_s.to_numpy(),[252.4642584,206.7101243],1e-5)
+# Experimental-only water model and manuscript sodium full-range contrast.
+from validation.water_rom import analyse, trend, fit_trend, invariant, rms
+water,selected,p,t0,k,chi=analyse()
+n=water.rpm.to_numpy(); med=water['median'].to_numpy()
+check('Water empirical parameters',[p[0]*1000,p[1]*1000,p[2]],[223.8,474.8,90.6],.06)
+check('Water empirical RMS',1000*rms(trend(p,n)-med),26.4,.05)
+loo=[trend(fit_trend(np.delete(n,i),np.delete(med,i)),n[i])-med[i] for i in range(len(n))]
+check('Water leave-one-speed-out RMS',1000*rms(loo),39.4,.05)
+check('Four water record IDs',len(selected),4)
+P=selected.fast.to_numpy()*selected.slow.to_numpy();S=selected.fast.to_numpy()+selected.slow.to_numpy()
+check('Experimental invariant tau0 kappa chi',[1000*t0,k,chi],[287.353,4.847214,2.545426],.001)
+check('Pole-sum RMS residual',1000*rms(S-t0-k*P),8.7603,.001)
+loo=[invariant(np.delete(P,i),np.delete(S,i))[0] for i in range(4)]
+check('Water invariant leave-one-record-out range',1000*np.array([min(loo),max(loo)]),[275.6,295.8],.05)
+beta=selected.fast.to_numpy()/selected.slow.to_numpy();u=t0/selected.slow.to_numpy()
+pr=beta**2*(1-u)/(u-beta);obs=selected.amp_fast/selected.amp_slow
+check('Water junction-only cut-off ratio range',[min(pr),max(pr)],[.1147404,.2594268],1e-6)
+check('Water fitted amplitude ratio range',[min(obs),max(obs)],[.6787657,1.1613318],1e-6)
+f=read('flow_tests');z=f[(f.v_min==0)&(f.v_max==7)&(f.temperature=='common')]
+h=z[z.fit=='ms'].iloc[0]
+check('7-to-0 m/s contrast and nominal interval',[-h.change_ms,-h.hi95,-h.lo95],[50.9,-5.8,107.6],.05)
+check('7-to-0 m/s drift contrast',-z[z.fit=='drift'].iloc[0].change_ms,-7.45,.005)
 print(f'{count} manuscript-alignment checks passed.')

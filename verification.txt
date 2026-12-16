@@ -1,1 +1,1 @@
-Current submission: run python reproduce.py (or python reproduce.py --thresholds-only). The archived R26 verification log is preserved in the submission-r26 branch; this file is not a newly executed verification log.
+Current submission checks: execute python reproduce.py. Consult GitHub Actions for the status of the current commit. Historical verification summaries are not a claim that the current revision has passed.

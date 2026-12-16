@@ -1,6 +1,5 @@
 """Numerical figure panels for the current seven-figure standalone manuscript."""
 from pathlib import Path
-import json
 import numpy as np
 import pandas as pd
 import matplotlib as mpl
@@ -42,7 +41,7 @@ rec=read('reconstruction')
 sc=read('scenarios').merge(rec[['run_id','medium','t63']],on='run_id',suffixes=('','_0')).query("medium=='Air'").copy()
 sc['change']=100*(sc.t63/sc.t63_0-1)
 u=read('external_candidate_uncertainty').query('reportable')
-rom=read('rom');m=json.loads((D/'data/model_summary.json').read_text())
+rom=read('rom')
 
 # Fig. 1(e): timing schematic only; the original photos and circuit are not in this release.
 fig,ax=plt.subplots(figsize=(7.08,.85),layout='constrained')
@@ -57,7 +56,7 @@ ax.text(6,.1,'First valid sample (t=0)',ha='center',fontsize=8)
 ax.annotate('',xy=(10,.22),xytext=(9,.22),arrowprops=dict(arrowstyle='<->',color=B))
 ax.text(9.5,.05,r'$\Delta t$',ha='center',fontsize=8)
 save('01e')
-# Fig. 2(c): thermal model (the manuscript draws the construction and circuit in TikZ).
+# Fig. 2(c): dimensionless radial thermal model.
 fig,a=plt.subplots(figsize=(3.5,2.4),layout='constrained');a.set_title('(c) Normalised time constants')
 z=rom.query('chi==1 and eta>=.1')
 for j,(key,label) in enumerate([('slow',r'$\tau_s$'),('fast',r'$\tau_f$'),('t63',r'$t_{63}$')]):
@@ -70,9 +69,6 @@ S=read('submission/record_threshold_summary')
 S=S[S.beta.between(.02,.25)]
 BETA=[.02,.05,.1,.25]
 a.axvspan(.02,1-np.exp(-.05),color='.93',label=r'$\leq5\%$ increment bound')
-chi=m['fem']['two_node']['parameters'][2]
-beta_max=(np.sqrt(1+chi)-1)/(np.sqrt(1+chi)+1)
-a.axvline(beta_max,ls=':',lw=.8,color=N,label='FEM-fit maximum')
 for j,d in enumerate([5,10]):
     z=S[S.delay_ms==d].sort_values('beta')
     pts=z[z.beta.isin(BETA)]
@@ -111,29 +107,27 @@ ref(c);c.set(ylabel='Signed difference (%)',ylim=(-54,48))
 for ax in (b,c):ticktemp(ax,x[::2]);ax.set_xlim(126,574);ax.legend(loc='upper right',fontsize=7.7,handlelength=1.4)
 save(4)
 
-# Fig. 5: FEM response, water and conditional diameter scaling.
-a,b,c=panels(['FEM response and models','Stirred-water measurements','Diameter scaling of ROM'],2.5)
-z=read('fem_model_comparison');h=z.h_W_m2K/1000
-a.plot(h,z.two_node,c=B,label='Two nodes',lw=1.7)
-a.plot(h,z.additive,c=R,label='Additive',ls='--')
-a.plot(h,z.t63_s,'o',mfc='white',mec=C,ms=3.7,label='FEM results')
-logticks(a,'x',[1,2,5,10,20,60]);a.set(xlabel=r'$h$ (kW m$^{-2}$ K$^{-1}$)',ylabel=r'Crossing $t_{63}$ (s)',ylim=(0,2.29));a.legend()
-rpm=sorted(w.rpm.unique())
-for j,v in enumerate(rpm):
-    z=w[w.rpm==v].tau_s.values*1000
-    b.scatter(j+np.linspace(-.15,.15,len(z))*(len(z)>1),z,color=B,s=10)
-    b.hlines(np.median(z),j-.33,j+.33,color=R,lw=1.8)
-b.set(xticks=range(len(rpm)),xticklabels=[str(int(v)) for v in rpm],xlabel='Impeller speed (rpm)',ylabel='Effective cooling time (ms)',ylim=(230,835),xlim=(-.6,9.6))
-b.tick_params(axis='x',labelsize=7.6,labelrotation=48,pad=1)
-b.legend(handles=[Line2D([],[],color=B,marker='o',ls='',label='Record'),Line2D([],[],color=R,lw=1.8,label='Median')],loc='upper right')
-z=read('submission/diameter_rom')
-for d,color,ls in [(2,B,'-'),(1.5,R,'--')]:
-    q=z[z.diameter_mm==d]
-    c.plot(q.h_W_m2K/1000,q.t63_s,color=color,ls=ls,label=f'{d:g} mm')
-    c.axhline(q.tau0_s.iloc[0],color=color,ls=':',lw=.9)
-logticks(c,'x',[1,2,5,10,20,60]);logticks(c,'y',[.2,.3,.5,1,2])
-c.set(xlabel=r'$h$ (kW m$^{-2}$ K$^{-1}$)',ylabel=r'$t_{63}$ (s)',xlim=(1,60),ylim=(.15,2.5))
-c.legend(loc='upper right')
+# Fig. 5: water cooling trend and experimental two-node consistency test.
+from validation.water_rom import analyse, trend
+a,b=panels(['Effective cooling time constants','Consistency of fitted thermal poles'],2.45)
+water,selected,p,t0,k,chi=analyse()
+n=water.rpm.to_numpy()
+y=water['median'].to_numpy()
+a.errorbar(n,1000*y,yerr=1000*np.array([y-water['min'],water['max']-y]),
+           fmt='s',color=C,capsize=2,lw=.8,label='Median, observed range')
+nn=np.linspace(0,1000,300)
+a.plot(nn,1000*trend(p,nn),color=B,label='Empirical fit')
+a.set(xlabel='Stirring speed (rpm)',ylabel='Effective cooling constant (ms)')
+a.legend()
+P=selected.fast*selected.slow; S=selected.fast+selected.slow
+b.plot(P,S,'s',color=C,label='Resolved pole pairs')
+for _,z in selected.iterrows():
+    b.annotate(f'{z.rpm:g} rpm',(z.fast*z.slow,z.fast+z.slow),
+               xytext=(3,4),textcoords='offset points',fontsize=7)
+pp=np.linspace(.05,.21,100)
+b.plot(pp,t0+k*pp,color=B,label='ROM invariant fit')
+b.set(xlabel=r'Pole product (s$^2$)',ylabel='Pole sum (s)',xlim=(.05,.21))
+b.legend()
 save(5)
 
 # Fig. 6: sodium.

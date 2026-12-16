@@ -64,20 +64,32 @@ for j,(key,label) in enumerate([('slow',r'$\tau_s$'),('fast',r'$\tau_f$'),('t63'
     a.plot(z.eta,z[key],c=cols[j],ls=styles[j],label=label)
 a.set(xscale='log',yscale='log',xlabel=r'Conductance ratio $\eta$',ylabel=r'Time relative to $\tau_0$');a.legend()
 save('02c')
-# Fig. 3: the current record-based threshold analysis.
-a,b=panels(['Thresholds on recorded sodium grids','Sampling rate and fixed delay'],2.55)
+# Fig. 3: actual sampling grids and water likelihood profiles.
+a,b=panels(['Detection thresholds on sodium grids','Slow-pole profiles in water'],2.55)
 S=read('submission/record_threshold_summary')
-BETA=[.02,.05,.1,.25,.5,.8,.95]
+S=S[S.beta.between(.02,.25)]
+BETA=[.02,.05,.1,.25]
 a.axvspan(.02,1-np.exp(-.05),color='.93',label=r'$\leq5\%$ increment bound')
+chi=m['fem']['two_node']['parameters'][2]
+beta_max=(np.sqrt(1+chi)-1)/(np.sqrt(1+chi)+1)
+a.axvline(beta_max,ls=':',lw=.8,color=N,label='FEM-fit maximum')
 for j,d in enumerate([5,10]):
-    z=S[S.beta.isin(BETA)&(S.delay_ms==d)].sort_values('beta')
-    a.plot(z.beta,z.median_K,color=cols[j],marker=marks[j],ls=styles[j],label=f'{d} ms (median'+(', range)' if d==5 else ')'))
-    if d==5:a.errorbar(z.beta,z.median_K,yerr=[z.median_K-z.min_K,z.max_K-z.median_K],fmt='none',ecolor=cols[j],capsize=2,lw=.8)
-a.set(xscale='log',yscale='log',xlim=(.02,1),ylim=(.5,5000),xlabel=r'Time-constant ratio $\beta$',ylabel='Cut-off amplitude (K)')
-a.set_xticks([.02,.05,.1,.25,.5,.95],['0.02','0.05','0.1','0.25','0.5','0.95']);a.legend(fontsize=7)
-design=read('submission/sampling_design')
-for j,(d,z) in enumerate(design.groupby('delay_ms')):series(b,z.sampling_Hz,z.cutoff_amplitude_over_noise,j,f'{d} ms')
-logticks(b,'x',[16,32,64,128,256]);b.set(xlabel='Sampling rate (Hz)',ylabel='Cut-off amplitude / noise SD',ylim=(0,9));b.legend()
+    z=S[S.delay_ms==d].sort_values('beta')
+    pts=z[z.beta.isin(BETA)]
+    a.plot(z.beta,z.median_K,color=cols[j],ls=styles[j],label=f'{d} ms (median'+(', range)' if d==5 else ')'))
+    a.scatter(pts.beta,pts.median_K,color=cols[j],s=9)
+    if d==5:a.errorbar(pts.beta,pts.median_K,yerr=[pts.median_K-pts.min_K,pts.max_K-pts.median_K],fmt='none',ecolor=cols[j],capsize=2,lw=.8)
+a.set(xscale='log',yscale='log',xlim=(.02,.25),ylim=(.5,32),xlabel=r'Time-constant ratio $\beta$',ylabel='Cut-off amplitude (K)')
+a.set_xticks(BETA,['0.02','0.05','0.1','0.25'])
+a.set_yticks([.5,1,2,4,8,16,32],['0.5','1','2','4','8','16','32'])
+a.xaxis.set_minor_locator(NullLocator());a.yaxis.set_minor_locator(NullLocator());a.legend(fontsize=6.8)
+p=read('water_profiles')
+for j,(record,label) in enumerate([('WATER-172','45 rpm'),('WATER-185','300 rpm'),('WATER-197','0 rpm')]):
+    z=p[(p.run_id==record)&(p['cov']=='iid')].sort_values('slow_s')
+    b.plot(z.slow_s,z.diagnostic_lr,color=cols[j],ls=styles[j],label=label)
+ref(b,3.84146);note(b,26,4.3,'3.84',N,'right')
+b.set(xscale='log',xlim=(.24,40),ylim=(0,20),xlabel='Assumed slow time constant (s)',ylabel='Profile LR statistic')
+b.set_xticks([.3,1,3,10,30],['0.3','1','3','10','30']);b.xaxis.set_minor_locator(NullLocator());b.legend(fontsize=7)
 save(3)
 # Fig. 4: air.
 a,b,c=panels(['Air at 250 °C','Reconstructed response','Difference from plunge'],2.4)

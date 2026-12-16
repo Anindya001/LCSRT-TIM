@@ -24,19 +24,19 @@ The released bootstrap, model-sensitivity and historical Monte Carlo tables rema
 | Fig. 1(e), timing | `validation/acquisition.py`, measured settling cases; schematic in `plots.py` |
 | Fig. 2(c), model | `data/rom.csv` |
 | Fig. 3(a), record-based thresholds | `data/submission/record_threshold_summary.csv`, record-level `record_thresholds.csv` |
-| Fig. 3(b), design example | `data/submission/sampling_design.csv` |
+| Fig. 3(b), experimental water profiles | `data/water_profiles.csv.xz`, `data/water_models.csv` |
 | Fig. 4, air | `refit.py`, `data/air_recalculated.csv`, `data/air_crossings.csv` |
-| Fig. 5, water and FEM | `data/fem_model_comparison.csv`, `data/water_summary.csv`, `data/rom.csv` |
+| Fig. 5, water and FEM | `data/fem_model_comparison.csv`, `data/model_summary.json`, `data/water_summary.csv`, `data/rom.csv` |
 | Fig. 6, sodium | `data/fits.csv`, `data/flow_tests.csv`, `data/effective_decay_uncertainty.csv` |
 | Fig. 7, uncertainty | `data/effective_decay_uncertainty.csv`, `data/external_candidate_uncertainty.csv`, `data/scenarios.csv` |
 | Table I, modal resolution | `data/reconstruction.csv` |
-| Section IV-B, supporting injection check | `data/submission/fixed_delay_summary.csv` |
+| Section IV-B, conditional null calibration | `validation/acquisition.py`, `generated/acquisition/conditional_null_validation.csv` (generated) |
 | Section VI-A, archived simulations | `data/mc_coverage.csv`, `data/mc_external.csv` |
 
 Plots reproduce the numerical content, not the exact Overleaf typography or photographic panels. The manuscript source, original laboratory photographs, original acquisition workbooks and COMSOL files are not included.
 
 ## Interpretation and scope
 
-The Section IV thresholds are local, conditional calculations using measured sampling grids, fitted one-mode reference time scales and plug-in IID residual SD. Large thresholds indicate weak local information, not validated finite-amplitude power. The 2 K injected mode is a supporting detectability test; neither the amplitude nor the fast pole is a measured physical property. The response increment and shaded 5% bound assume a serial two-pole network and an independently justified physical slow pole. Block-score calibration is conditional on fitted null means, not uniform over the composite null. A constant delay changes freely fitted amplitudes, not the ideal time constants. No sodium record resolved two modes; air comparisons are unpaired and sodium has no independent replicates at fixed conditions. Statistical intervals, alternative-fit ranges and structural bounds are distinct.
+The Section IV thresholds are local, conditional calculations using measured sampling grids, fitted one-mode reference time scales and plug-in IID residual SD. Large thresholds indicate weak local information, not validated finite-amplitude power. The 2 K injected-mode and generic sampling-rate analyses are retained in the repository as supporting calculations rather than main-paper results; neither the amplitude nor the fast pole is a measured physical property. The dotted maximum pole ratio (0.219) in Fig. 3(a) applies only to the FEM-fitted two-node reference model, not to the actual sodium probe. Figure 3(b) uses archived water-record one-dimensional slow-pole profiles; the 3.84 line is a diagnostic threshold, not a regular confidence limit. The response increment and shaded 5% bound assume a serial two-pole network and an independently justified physical slow pole. Block-score calibration is conditional on fitted null means, not uniform over the composite null. A constant delay changes freely fitted amplitudes, not the ideal time constants. No sodium record resolved two modes; air comparisons are unpaired and sodium has no independent replicates at fixed conditions. Statistical intervals, alternative-fit ranges and structural bounds are distinct.
 
 See [data dictionary and provenance](DATA.md) and [submission checks](verify_submission.py). This numerical release is not an independent calibration or safety qualification.

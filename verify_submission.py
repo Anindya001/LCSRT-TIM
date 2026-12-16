@@ -49,12 +49,12 @@ for med,exp in [('Air',[3.3,13.5]),('Water',[74.2,85.5])]:
     check(med+' relative uncertainty widths',z[['conditional_width_pct','scenario_width_pct']].median(),exp,.06)
 check('Larger alternative-fit ranges in air',(u.query("medium=='Air'").scenario_to_conditional_width>1).sum(),85)
 mc=read('mc_external').iloc[0]
-check('Archived first-sample two-mode simulation',[mc.coverage,mc.median*1000,mc.bias*1000,mc.mean_edge_fraction],[.945,285.5,411.4,.199],.05)
+check('Archived first-sample two-mode simulation',[mc.coverage,mc['median']*1000,mc.bias*1000,mc.mean_edge_fraction],[.945,285.5,411.4,.199],.05)
 s=read('submission/record_threshold_summary')
 for b,d,val in [(.1,5,1.52),(.1,10,1.87),(.5,5,5.13)]:
     check(f'Local median at beta={b}, d={d}',s[(s.beta==b)&(s.delay_ms==d)].median_K.iloc[0],val,.005)
-a=read('submission/sampling_design')
-check('Worst-case design thresholds',a[(a.delay_ms==10)&a.sampling_Hz.isin([32,128,256])].cutoff_amplitude_over_noise,[6.73,4.54,3.44],.005)
+design=read('submission/sampling_design')
+check('Worst-case design thresholds',design[(design.delay_ms==10)&design.sampling_Hz.isin([32,128,256])].cutoff_amplitude_over_noise,[6.73,4.54,3.44],.005)
 q=read('submission/fixed_delay_summary')
 check('Nominal delay finite-amplitude validation counts',q[(q.delay_ms==5)&q.beta.isin([.5,.8,.95])].records_upper_below_0p8,[12,12,12])
 cv=read('mc_coverage').query('block==5')
@@ -71,4 +71,23 @@ if (g/'reference_fits.csv').exists():
     q=z.loc['SODIUM-160']
     check('Reference time scale and local first-sample thresholds',[q.tau_reference_ms,q.first_sample_threshold_K,q.tone_same_sd_K,q.tone_reduced_sd_K],[252.67,.802,.807,.540],.005)
     check('Reference sampling count',z.n.sum(),1336)
+# Physical reference model and restored water-profile evidence.
+fem=__import__('json').loads((D/'data/model_summary.json').read_text())['fem']
+tau0,g_over_A,chi=fem['two_node']['parameters']
+check('FEM model capacitance and conductance ratios',[chi,g_over_A/1000],[1.44,2.17],.005)
+check('FEM leave-one-out errors (ms)',[1000*fem[k]['loo_rmse'] for k in ['two_node','additive']],[46.8,27.9],.05)
+beta_max=(np.sqrt(1+chi)-1)/(np.sqrt(1+chi)+1)
+check('FEM-fit maximum pole ratio',beta_max,.219,.0005)
+eta=read('fem_model_comparison').h_W_m2K.to_numpy()/g_over_A
+B=1+(1+chi)/eta
+slow=(B+np.sqrt(B*B-4*chi/eta))/2
+fast=1000*tau0*chi/(eta*slow)
+check('FEM-model fast-pole range (ms)',[fast.min(),fast.max()],[16,178],.5)
+water=read('water_models').query("cov=='iid'")
+improved=water.delta_aicc>10
+check('Water AICc improvement and upper-profile-boundary counts',[improved.sum(),(improved&water.upper_hit).sum()],[28,9])
+p=read('water_profiles').query("cov=='iid'")
+for rid,expect in [('WATER-172',False),('WATER-185',True),('WATER-197',True)]:
+    z=p[p.run_id==rid].sort_values('slow_s')
+    check('Water profile at upper domain '+rid,bool(z.iloc[-1].diagnostic_lr<=3.84146),expect)
 print(f'{count} manuscript-alignment checks passed.')

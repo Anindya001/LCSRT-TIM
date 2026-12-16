@@ -1,31 +1,42 @@
 # In Situ Response-Time Estimation of Thermocouples
 
-Numerical companion for the IEEE Transactions on Instrumentation and Measurement manuscript, **Thermal Dynamics, Modal Identifiability, and Measurement Uncertainty** (R26). This branch contains the current numerical workflow and curated data. Manuscript sources, photographs and original acquisition/COMSOL files are maintained separately.
+Numerical companion to the standalone eight-page IEEE Transactions on Instrumentation and Measurement manuscript, **In Situ Response-Time Estimation of Thermocouples: Thermal Dynamics, Modal Identifiability, and Measurement Uncertainty**.
+
+The default branch contains the submission-facing numerical workflow. The archived observations and previously reported experimental fits are unchanged. The acquisition analysis uses measured relay contact settling of **5 ms nominal and 10 ms worst case**, separately from the recorded sampling intervals. A zero-delay case is an ideal reference. Additional ADC or software latency has not been independently characterised.
 
 ## Reproduction
 
-Use Python 3.12. From a clean checkout:
+Python 3.12 is recommended. From a clean checkout:
 
 ```sh
 python -m pip install -r requirements.txt
-python unpack_tables.py
-python refit.py
-python flow.py
-python rom_transient.py
-python verify.py
-python plots.py
+python reproduce.py
 ```
 
-The sample table contains 151,327 observations in 201 nonempty records (131 electrical decays and 70 plunge/reverse-plunge records). Refitting verifies the sample digest. The workflow rebuilds the air medians and representative traces, the sodium flow contrasts and time-varying thermal model, checks 80 numerical relationships and regenerates the numerical figures. The archived conditional bootstrap and Monte Carlo tables are retained; this workflow does not regenerate those ensembles.
+The workflow checks the archived sample digest, repeats the primary experimental fits, recalculates the Section IV local thresholds on all 12 sodium records (1336 timestamps), repeats the supporting conditionally calibrated detection simulations and checks the reported numerical values. Numerical figure panels are saved under `figures/`; new Section IV intermediate results are under `generated/acquisition/`. For a shorter deterministic check, run `python reproduce.py --thresholds-only`.
 
-For the original estimator development and full earlier bootstrap/Monte Carlo workflow, see the immutable [source snapshot](https://github.com/Anindya001/LCSRT-TIM/tree/ae384dd0ff268b081aa636e5c7a91e22e79966de) and its documented `python paper/reproduce.py` command. Historical files remain accessible through that commit and the existing branches. This is not an independent calibration or safety qualification.
+The released bootstrap, model-sensitivity and historical Monte Carlo tables remain archived inputs; the default workflow verifies their reported summaries, but does not claim to rerun all original ensembles. The original estimator and full earlier workflow are retained in [the immutable source snapshot](https://github.com/Anindya001/LCSRT-TIM/tree/ae384dd0ff268b081aa636e5c7a91e22e79966de). The previous numerical release and one-sample-delay analysis remain on `submission-r26` and `modal-resolution-validation` respectively. They do not define the present acquisition assumptions.
 
-## Files
+## Manuscript alignment
 
-- `data/`: curated observations, run index, provenance, archived results and numerical comparison tables. The three large archived tables are losslessly expanded by unpack_tables.py, which checks their hashes.
-- `estimator.py`, `refit.py`: constrained fitting and reconstruction.
-- `flow.py`, `rom_transient.py`: sodium flow contrasts and illustrative two-node transient calculations.
-- `verify.py`, `verification.txt`: consistency checks and reference check output.
-- `plots.py`: numerical figure generation.
+| Manuscript | Numerical source |
+|---|---|
+| Fig. 1(e), timing | `validation/acquisition.py`, measured settling cases; schematic in `plots.py` |
+| Fig. 2(c), model | `data/rom.csv` |
+| Fig. 3(a), record-based thresholds | `data/submission/record_threshold_summary.csv`, record-level `record_thresholds.csv` |
+| Fig. 3(b), design example | `data/submission/sampling_design.csv` |
+| Fig. 4, air | `refit.py`, `data/air_recalculated.csv`, `data/air_crossings.csv` |
+| Fig. 5, water and FEM | `data/fem_model_comparison.csv`, `data/water_summary.csv`, `data/rom.csv` |
+| Fig. 6, sodium | `data/fits.csv`, `data/flow_tests.csv`, `data/effective_decay_uncertainty.csv` |
+| Fig. 7, uncertainty | `data/effective_decay_uncertainty.csv`, `data/external_candidate_uncertainty.csv`, `data/scenarios.csv` |
+| Table I, modal resolution | `data/reconstruction.csv` |
+| Section IV-B, supporting injection check | `data/submission/fixed_delay_summary.csv` |
+| Section VI-A, archived simulations | `data/mc_coverage.csv`, `data/mc_external.csv` |
 
-Air comparisons are unpaired. Sodium has no independent repeat at a specified condition and no reliably resolved second mode. Local film coefficients were not measured and channel timing was not calibrated. Statistical precision, model sensitivity and conditional structural bounds are distinct. The numerical release does not include archival photographs or original acquisition files.
+Plots reproduce the numerical content, not the exact Overleaf typography or photographic panels. The manuscript source, original laboratory photographs, original acquisition workbooks and COMSOL files are not included.
+
+## Interpretation and scope
+
+The Section IV thresholds are local, conditional calculations using measured sampling grids, fitted one-mode reference time scales and plug-in IID residual SD. Large thresholds indicate weak local information, not validated finite-amplitude power. The 2 K injected mode is a supporting detectability test; neither the amplitude nor the fast pole is a measured physical property. The response increment and shaded 5% bound assume a serial two-pole network and an independently justified physical slow pole. Block-score calibration is conditional on fitted null means, not uniform over the composite null. A constant delay changes freely fitted amplitudes, not the ideal time constants. No sodium record resolved two modes; air comparisons are unpaired and sodium has no independent replicates at fixed conditions. Statistical intervals, alternative-fit ranges and structural bounds are distinct.
+
+See [data dictionary and provenance](DATA.md) and [submission checks](verify_submission.py). This numerical release is not an independent calibration or safety qualification.

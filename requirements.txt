@@ -2,6 +2,4 @@ numpy>=1.24
 scipy>=1.10
 pandas>=2.0
 matplotlib>=3.8
-PyMuPDF>=1.23
-reportlab>=4
-Pillow>=10
+numba>=0.59

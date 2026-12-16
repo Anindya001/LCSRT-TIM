@@ -1,0 +1,55 @@
+"""Checks for the current standalone IEEE TIM manuscript.
+Run after refit.py and validation/acquisition.py. Archived uncertainty tables
+are checked, not represented as newly regenerated Monte Carlo ensembles.
+"""
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from scipy.optimize import brentq
+from scipy.stats import t
+D=Path(__file__).resolve().parent
+read=lambda p:pd.read_csv(D/'data'/(p+'.csv'))
+count=0
+def check(name,actual,expected,atol=1e-6):
+    global count
+    if not np.allclose(actual,expected,atol=atol,rtol=0):raise AssertionError((name,actual,expected))
+    count+=1;print(f'PASS {count:02d}: {name}')
+r=read('reconstruction')
+for medium,expected in [('Air',[88,88,88,87]),('Water',[31,17,16,4]),('Sodium',[12,0,0,0])]:
+    z=r[r.medium==medium];check(medium+' record and resolution counts',[len(z),sum(z.identified),sum(z.reportable),sum(z.all_scenarios_identified)],expected)
+fresh=read('primary_refits').merge(r,on='run_id',suffixes=('_new',''),validate='1:1')
+check('Primary fit count',len(fresh),131)
+check('Primary modal decisions',fresh.identified_new,fresh.identified)
+check('Reportable crossings',fresh.loc[fresh.reportable,'t63_new'],fresh.loc[fresh.reportable,'t63'],1e-4)
+a=read('air_recalculated')
+for k,val in [('one',17.70),('tail',13.43),('exact',13.06)]:
+    check('Forward-plunge RMS '+k,np.sqrt(np.mean((a[k]-a.plunge_median)**2)),val,.005)
+check('Air forward relative differences',[np.mean(abs(a.error_one_pct)),np.mean(abs(a.error_exact_pct))],[40.1,28.6],.06)
+check('Air 250 C crossing medians',a.loc[a['T']==250,['lcsr_240','reverse_240','plunge_240']].values[0],[28.1,41.2,53.0],.05)
+check('Air signed two-mode differences',[a.error_exact_pct.min(),a[a['T']>=250].error_exact_pct.max()],[-34.9,-17.8],.05)
+w=read('water_summary').set_index('rpm')
+check('Water median electrical decays',1000*w.loc[[0,600,1000],'median'],[702.6,283.2,276.0],.05)
+d=read('effective_decay_uncertainty')
+na=d.query("medium=='Sodium' and v<=6");wa=d.query("medium=='Water'")
+check('Sodium mean and between-condition SD',1000*np.array([na.tau_s.mean(),na.tau_s.std()]),[247.8,6.5],.05)
+z=read('flow_tests');z=z[(z.v_min==0)&(z.v_max==6)&(z.temperature=='common')]
+h=z[z.fit=='ms'].iloc[0]
+check('6-to-0 m/s contrast and 95% interval',[-h.change_ms,-h.hi95,-h.lo95],[5.07,-10.03,20.17],.005)
+check('6-to-0 m/s drift contrast',-z[z.fit=='drift'].iloc[0].change_ms,-12.42,.005)
+for label,z,expected in [('Sodium',na,[13.8,24.8]),('Water',wa,[97.4,311.0])]:
+    check(label+' uncertainty widths',z[['conditional_width_ms','scenario_width_ms']].median(),expected,.05)
+u=read('external_candidate_uncertainty')
+for med,exp in [('Air',[3.3,13.5]),('Water',[74.2,85.5])]:
+    z=u[(u.medium==med)&u.reportable]
+    check(med+' relative uncertainty widths',z[['conditional_width_pct','scenario_width_pct']].median(),exp,.06)
+check('Larger alternative-fit ranges in air',(u.query("medium=='Air'").scenario_to_conditional_width>1).sum(),85)
+mc=read('mc_external').iloc[0]
+check('Archived first-sample two-mode simulation',[mc.coverage,mc.median*1000,mc.bias*1000,mc.mean_edge_fraction],[.945,285.5,411.4,.199],.05)
+s=read('submission/record_threshold_summary')
+for b,d,val in [(.1,5,1.52),(.1,10,1.87),(.5,5,5.13)]:
+    check(f'Local median at beta={b}, d={d}',s[(s.beta==b)&(s.delay_ms==d)].median_K.iloc[0],val,.005)
+a=read('submission/sampling_design')
+check('Worst-case design thresholds',a[(a.delay_ms==10)&a.sampling_Hz.isin([32,128,256])].cutoff_amplitude_over_noise,[6.73,4.54,3.44],.005)
+q=read('submission/fixed_delay_summary')
+check('Nominal delay finite-amplitude validation counts',q[(q.delay_ms==5)&q.beta.isin([.5,.8,.95])].records_upper_below_0p8,[12,12,12])
+print(f'{count} manuscript-alignment checks passed.')

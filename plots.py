@@ -111,8 +111,8 @@ ref(c);c.set(ylabel='Signed difference (%)',ylim=(-54,48))
 for ax in (b,c):ticktemp(ax,x[::2]);ax.set_xlim(126,574);ax.legend(loc='upper right',fontsize=7.7,handlelength=1.4)
 save(4)
 
-# Fig. 5: FEM response, water and approach to internal limit.
-a,b,c=panels(['FEM response and models','Stirred-water measurements','Approach to internal limit'],2.5)
+# Fig. 5: FEM response, water and conditional diameter scaling.
+a,b,c=panels(['FEM response and models','Stirred-water measurements','Diameter scaling of ROM'],2.5)
 z=read('fem_model_comparison');h=z.h_W_m2K/1000
 a.plot(h,z.two_node,c=B,label='Two nodes',lw=1.7)
 a.plot(h,z.additive,c=R,label='Additive',ls='--')
@@ -126,14 +126,14 @@ for j,v in enumerate(rpm):
 b.set(xticks=range(len(rpm)),xticklabels=[str(int(v)) for v in rpm],xlabel='Impeller speed (rpm)',ylabel='Effective cooling time (ms)',ylim=(230,835),xlim=(-.6,9.6))
 b.tick_params(axis='x',labelsize=7.6,labelrotation=48,pad=1)
 b.legend(handles=[Line2D([],[],color=B,marker='o',ls='',label='Record'),Line2D([],[],color=R,lw=1.8,label='Median')],loc='upper right')
-for j,(k,z) in enumerate(rom.groupby('chi')):
-    z=z[z.eta>=1]
-    c.plot(z.eta,(z.t63-1)*100,c=cols[j],ls=styles[j],label=rf'$\chi={k:g}$')
-ref(c,5);ref(c,10)
-c.plot(40.2342,5,'o',mfc='white',mec=R,ms=5)
-logticks(c,'x',[1,3,10,30,100]);logticks(c,'y',[1,5,10,50,100,500])
-c.set(xlabel=r'Conductance ratio $\eta=hA/g$',ylabel=r'Excess over $\tau_0$ (%)',ylim=(.9,750),xlim=(1,113))
-c.legend(loc='upper right',fontsize=7.5,handlelength=1.3,labelspacing=.14)
+z=read('submission/diameter_rom')
+for d,color,ls in [(2,B,'-'),(1.5,R,'--')]:
+    q=z[z.diameter_mm==d]
+    c.plot(q.h_W_m2K/1000,q.t63_s,color=color,ls=ls,label=f'{d:g} mm')
+    c.axhline(q.tau0_s.iloc[0],color=color,ls=':',lw=.9)
+logticks(c,'x',[1,2,5,10,20,60]);logticks(c,'y',[.2,.3,.5,1,2])
+c.set(xlabel=r'$h$ (kW m$^{-2}$ K$^{-1}$)',ylabel=r'$t_{63}$ (s)',xlim=(1,60),ylim=(.15,2.5))
+c.legend(loc='upper right')
 save(5)
 
 # Fig. 6: sodium.

@@ -92,4 +92,7 @@ for rid,expect in [('WATER-172',False),('WATER-185',True),('WATER-197',True)]:
     check('Water profile at upper domain '+rid,bool(z.iloc[-1].diagnostic_lr<=3.84146),expect)
 r=1.5/2.0
 check('Conditional 1.5-mm internal time scale (ms)',1000*tau0*r**2,185,.5)
+dr=read('submission/diameter_rom')
+q=dr[(dr.diameter_mm==1.5)&dr.h_W_m2K.isin([20000,60000])].sort_values('h_W_m2K')
+check('Conditional diameter ROM external crossings (ms)',1000*q.t63_s.to_numpy(),[252.4642584,206.7101243],1e-5)
 print(f'{count} manuscript-alignment checks passed.')

@@ -13,7 +13,7 @@ OUT=D/'figures';OUT.mkdir(exist_ok=True)
 read=lambda name:pd.read_csv(D/'data'/(name+'.csv'))
 C='#173344'; B='#006798'; R='#AF460D'; G='#00765E'; P='#77518C'; N='#506370'; L='#B3C9D2'
 cols=[B,R,G,P]; marks=['o','s','^','D']; styles=['-','--','-.',':']
-mpl.rcParams.update({'font.family':'serif','font.serif':['Liberation Serif','Times New Roman','STIXGeneral'],'mathtext.fontset':'stix','font.size':9,'axes.labelsize':9,'axes.titlesize':9.6,'axes.titleweight':'bold','axes.titlepad':6,'axes.spines.top':False,'axes.spines.right':False,'axes.linewidth':.62,'axes.edgecolor':N,'xtick.color':C,'ytick.color':C,'text.color':C,'axes.labelcolor':C,'ytick.labelsize':8,'xtick.labelsize':8,'xtick.major.size':2.5,'ytick.major.size':2.5,'axes.axisbelow':True,'grid.color':'#DAE3E6','grid.linewidth':.48,'lines.markersize':4.2,'lines.linewidth':1.3,'legend.fontsize':8.2,'legend.frameon':False,'legend.handlelength':1.8,'legend.handletextpad':.5,'legend.labelspacing':.32,'legend.columnspacing':.9,'legend.borderaxespad':.2,'pdf.fonttype':42})
+mpl.rcParams.update({'font.family':'serif','font.serif':['Times New Roman','Liberation Serif','STIXGeneral'],'mathtext.fontset':'stix','font.size':10,'font.weight':'bold','axes.labelsize':10,'axes.labelweight':'bold','axes.titlesize':10.5,'axes.titleweight':'bold','axes.titlepad':6,'axes.spines.top':False,'axes.spines.right':False,'axes.linewidth':.62,'axes.edgecolor':'black','xtick.color':'black','ytick.color':'black','text.color':'black','axes.labelcolor':'black','ytick.labelsize':9,'xtick.labelsize':9,'xtick.major.size':2.5,'ytick.major.size':2.5,'axes.axisbelow':True,'grid.color':'#DAE3E6','grid.linewidth':.48,'lines.markersize':4.2,'lines.linewidth':1.3,'legend.fontsize':9,'legend.frameon':False,'legend.handlelength':1.8,'legend.handletextpad':.5,'legend.labelspacing':.32,'legend.columnspacing':.9,'legend.borderaxespad':.2,'pdf.fonttype':42,'ps.fonttype':42,'savefig.dpi':600})
 def panels(titles,h=2.24,ratios=None):
     global fig
     fig,aa=plt.subplots(1,len(titles),figsize=(7.08,h),width_ratios=ratios,layout='constrained')
@@ -22,9 +22,18 @@ def panels(titles,h=2.24,ratios=None):
         a.set_title('('+chr(97+i)+')  '+t,loc='left');a.grid(axis='y')
     return aa
 def save(i):
-    fig.savefig(OUT/('fig'+str(i).zfill(2)+'.pdf'),metadata={'CreationDate':None,'ModDate':None});plt.close(fig)
+    from matplotlib.text import Text
+    from matplotlib.font_manager import FontProperties
+    for t in fig.findobj(Text):
+        t.set_color('black')
+        t.set_fontweight('bold')
+        t.set_fontsize(max(9, t.get_fontsize()))
+    stem=OUT/('fig'+str(i).zfill(2))
+    fig.savefig(stem.with_suffix('.pdf'),metadata={'CreationDate':None,'ModDate':None})
+    fig.savefig(stem.with_suffix('.png'),dpi=600)
+    plt.close(fig)
 def note(a,x,y,s,col=C,ha='left',**kw):
-    a.text(x,y,s,ha=ha,va='center',fontsize=8.4,color=col,**kw)
+    a.text(x,y,s,ha=ha,va='center',fontsize=9,color=col,**kw)
 def ref(a,y=0):a.axhline(y,lw=.8,ls=(0,(3,2)),color=N,zorder=1)
 def logticks(a,axis,ticks):
     getattr(a,'set_'+axis+'scale')('log')
@@ -50,11 +59,11 @@ ax.plot([.1,3],[.4,.4],color=R,lw=2);ax.plot([3,6],[.4,.4],color=N,ls='--')
 ax.plot([6,11.9],[.4,.4],color=B,lw=1.4)
 ax.scatter(np.arange(6,12),np.full(6,.4),color=B,s=10)
 for x0,label in [(1.5,'Heating H'),(4.5,'Relay settling: 5 ms nominal; 10 ms worst'),(9,'Periodic sampling')]:
-    ax.text(x0,.8,label,ha='center',fontsize=8)
-ax.text(3,.1,'Current cut-off',ha='center',fontsize=8)
-ax.text(6,.1,'First valid sample (t=0)',ha='center',fontsize=8)
+    ax.text(x0,.8,label,ha='center',fontsize=9)
+ax.text(3,.1,'Current cut-off',ha='center',fontsize=9)
+ax.text(6,.1,'First valid sample (t=0)',ha='center',fontsize=9)
 ax.annotate('',xy=(10,.22),xytext=(9,.22),arrowprops=dict(arrowstyle='<->',color=B))
-ax.text(9.5,.05,r'$\Delta t$',ha='center',fontsize=8)
+ax.text(9.5,.05,r'$\Delta t$',ha='center',fontsize=9)
 save('01e')
 # Fig. 2(c): dimensionless radial thermal model.
 fig,a=plt.subplots(figsize=(3.5,2.4),layout='constrained');a.set_title('(c) Normalised time constants')
@@ -78,34 +87,34 @@ for j,d in enumerate([5,10]):
 a.set(xscale='log',yscale='log',xlim=(.02,.25),ylim=(.5,32),xlabel=r'Time-constant ratio $\beta$',ylabel='Cut-off amplitude (K)')
 a.set_xticks(BETA,['0.02','0.05','0.1','0.25'])
 a.set_yticks([.5,1,2,4,8,16,32],['0.5','1','2','4','8','16','32'])
-a.xaxis.set_minor_locator(NullLocator());a.yaxis.set_minor_locator(NullLocator());a.legend(fontsize=6.8)
+a.xaxis.set_minor_locator(NullLocator());a.yaxis.set_minor_locator(NullLocator());a.legend(fontsize=9)
 p=read('water_profiles')
 for j,(record,label) in enumerate([('WATER-172','45 rpm'),('WATER-185','300 rpm'),('WATER-197','0 rpm')]):
     z=p[(p.run_id==record)&(p['cov']=='iid')].sort_values('slow_s')
     b.plot(z.slow_s,z.diagnostic_lr,color=cols[j],ls=styles[j],label=label)
 ref(b,3.84146);note(b,26,4.3,'3.84',N,'right')
-b.set(xscale='log',xlim=(.24,40),ylim=(0,20),xlabel='Assumed slow time constant (s)',ylabel='Profile LR statistic')
-b.set_xticks([.3,1,3,10,30],['0.3','1','3','10','30']);b.xaxis.set_minor_locator(NullLocator());b.legend(fontsize=7)
+b.set(xscale='log',xlim=(.24,40),ylim=(0,20),xlabel='Slow time constant (s)',ylabel='Profile LR statistic')
+b.set_xticks([.3,1,3,10,30],['0.3','1','3','10','30']);b.xaxis.set_minor_locator(NullLocator());b.legend(fontsize=9)
 from validation.structural_bounds import crossing
 beta=np.geomspace(.01,1,101)
 for j,m in enumerate((1,2,3)):
     c.plot(beta,[100*(crossing(q,m)-1) for q in beta],color=cols[j],ls=styles[j],label=f'm={m}')
 c.axhline(5,color=N,ls=':',lw=.8)
 c.set(xscale='log',yscale='log',xlim=(.01,1),ylim=(1,400),
-      xlabel=r'Maximum hidden/known ratio $\bar\beta$',ylabel='Upper response increment (%)')
+      xlabel=r'Hidden/known ratio $\bar\beta$',ylabel='Response increment (%)')
 c.set_xticks([.01,.05,.1,.5,1],['0.01','0.05','0.1','0.5','1'])
 c.set_yticks([1,5,10,50,100,400],['1','5','10','50','100','400'])
-c.xaxis.set_minor_locator(NullLocator());c.yaxis.set_minor_locator(NullLocator());c.legend(fontsize=7)
+c.xaxis.set_minor_locator(NullLocator());c.yaxis.set_minor_locator(NullLocator());c.legend(fontsize=9)
 save(3)
 # Fig. 4: air. Both independent plunge directions are shown.
-a,b,c=panels(['Air at 250 °C','External-response comparison','Signed relative differences'],2.4)
+a,b,c=panels(['Air at 250 °C','Response comparison','Relative differences'],2.4)
 raw=read('air_250')
 for j,label in enumerate(['LCSR','Plunge','Reverse plunge']):
     z=raw[raw.protocol==label]
     a.plot(z.t_s,z.normalised,c=cols[j],ls=styles[j],label=label)
 q=1-np.exp(-1)
 ref(a,q);note(a,146,.69,'63.2%',N)
-a.set(xlabel='Time (s)',ylabel='Normalised change',xlim=(-4,248),ylim=(-.045,1.08));a.legend(loc='lower right',fontsize=7.8)
+a.set(xlabel='Time (s)',ylabel='Normalised change',xlim=(-4,248),ylim=(-.045,1.08));a.legend(loc='lower right',fontsize=9)
 reverse=read('air_crossings').query("protocol=='Reverse plunge' and campaign=='Base workbook'").groupby('T').crossing_s.median().reindex(x).to_numpy()
 for vals,col,ls,label in [(air.plunge_median,G,'--','Forward plunge'),(reverse,N,':','Reverse plunge'),(air.one,R,'--','One mode'),(air.exact,B,'-','Two modes')]:
     b.plot(x,vals,marker='s',ms=3,color=col,ls=ls,label=label)
@@ -115,12 +124,12 @@ for key,col,label in [('one',R,'One'),('exact',B,'Two')]:
 b.set(ylabel='Median time (s)',ylim=(0,90),yticks=[0,20,40,60,80])
 ref(c);c.set(ylabel='Signed difference (%)',ylim=(-60,100))
 for ax in (b,c):
-    ticktemp(ax,x[::2]);ax.set_xlim(126,574);ax.legend(loc='upper right',fontsize=7.2,handlelength=1.4,ncol=2)
+    ticktemp(ax,x[::2]);ax.set_xlim(126,574);ax.legend(loc='upper right',fontsize=9,handlelength=1.4,ncol=2)
 save(4)
 
 # Fig. 5: water cooling trend and experimental two-node consistency test.
 from validation.water_rom import analyse, trend
-a,b=panels(['Effective cooling time constants','Consistency of fitted thermal poles'],2.45)
+a,b=panels(['Effective cooling time constants','Thermal pole consistency'],2.45)
 water,selected,p,t0,k,chi=analyse()
 n=water.rpm.to_numpy()
 y=water['median'].to_numpy()
@@ -134,7 +143,7 @@ P=selected.fast*selected.slow; S=selected.fast+selected.slow
 b.plot(P,S,'s',color=C,label='Resolved pole pairs')
 for _,z in selected.iterrows():
     b.annotate(f'{z.rpm:g} rpm',(z.fast*z.slow,z.fast+z.slow),
-               xytext=(3,4),textcoords='offset points',fontsize=7)
+               xytext=(3,4),textcoords='offset points',fontsize=9)
 pp=np.linspace(.05,.21,100)
 b.plot(pp,t0+k*pp,color=B,label='ROM invariant fit')
 b.set(xlabel=r'Pole product ($\mathrm{s}^2$)',ylabel='Pole sum (s)',xlim=(.05,.21))
@@ -164,18 +173,18 @@ b.set(xticks=range(5),xticklabels=[0,3,4,5,6],xlabel='Nominal velocity (m/s)',yl
 b.legend(ncol=2,loc='upper center',handlelength=.9)
 c.set(xticks=[0,1],xticklabels=['250','350'],xlabel='Temperature (°C)',ylim=(90,405),xlim=(-.58,1.58))
 save(6)
-e,a,b=panels(['Cooling time constant','Reconstructed response time','Air fit sensitivity'],2.35,[1,1,.97])
+e,a,b=panels(['Cooling time constant','Candidate response time','Air fit sensitivity'],2.35,[1,1,.97])
 for j,(k,z) in enumerate(read('effective_decay_uncertainty').groupby('medium')):
     e.scatter(z.conditional_width_ms,z.scenario_width_ms,marker=marks[j],s=15,ec=[G,R][j],lw=.8,fc='white',label=f'{k} ({len(z)})')
 e.plot([4,1000],[4,1000],'--',color=N,lw=.8)
 e.set(xscale='log',yscale='log',xlim=(4,1000),ylim=(4,1000),xlabel='Bootstrap width (ms)',ylabel='Fit range (ms)')
-e.legend(loc='upper left',fontsize=7.5,handlelength=1)
+e.legend(loc='upper left',fontsize=9,handlelength=1)
 
 for j,(k,z) in enumerate(u.groupby('medium')):
     a.scatter(z.conditional_width_pct,z.scenario_width_pct,marker=marks[j],s=15,ec=cols[j],lw=.72,fc='white',label=f'{k} ({len(z)})')
 a.plot([.4,6500],[.4,6500],ls='--',color=N,lw=.86)
 a.set(xscale='log',yscale='log',xlim=(.4,6900),ylim=(.4,6900),xlabel='Bootstrap width (%)',ylabel='Fit range (%)')
-a.legend(loc='upper left',fontsize=7.7)
+a.legend(loc='upper left',fontsize=9)
 keys=['AR1','drift','signed','wide_domain','240s'];b.grid(False)
 b.axvline(0,lw=.8,color=N,ls='--')
 for i,k in enumerate(keys):

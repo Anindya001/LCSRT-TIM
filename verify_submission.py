@@ -77,12 +77,12 @@ tau0,g_over_A,chi=fem['two_node']['parameters']
 check('FEM model capacitance and conductance ratios',[chi,g_over_A/1000],[1.44,2.17],.005)
 check('FEM leave-one-out errors (ms)',[1000*fem[k]['loo_rmse'] for k in ['two_node','additive']],[46.8,27.9],.05)
 beta_max=(np.sqrt(1+chi)-1)/(np.sqrt(1+chi)+1)
-check('FEM-fit maximum pole ratio',beta_max,.219,.0005)
+check('FEM-fit maximum time-constant ratio',beta_max,.219,.0005)
 eta=read('fem_model_comparison').h_W_m2K.to_numpy()/g_over_A
 B=1+(1+chi)/eta
 slow=(B+np.sqrt(B*B-4*chi/eta))/2
 fast=1000*tau0*chi/(eta*slow)
-check('FEM-model fast-pole range (ms)',[fast.min(),fast.max()],[16,178],.5)
+check('FEM-model fast time-constant range (ms)',[fast.min(),fast.max()],[16,178],.5)
 water=read('water_models').query("cov=='iid'")
 improved=water.delta_aicc>10
 check('Water AICc improvement and upper-profile-boundary counts',[improved.sum(),(improved&water.upper_hit).sum()],[28,9])
@@ -90,4 +90,6 @@ p=read('water_profiles').query("cov=='iid'")
 for rid,expect in [('WATER-172',False),('WATER-185',True),('WATER-197',True)]:
     z=p[p.run_id==rid].sort_values('slow_s')
     check('Water profile at upper domain '+rid,bool(z.iloc[-1].diagnostic_lr<=3.84146),expect)
+r=1.5/2.0
+check('Conditional 1.5-mm internal time scale (ms)',1000*tau0*r**2,185,.5)
 print(f'{count} manuscript-alignment checks passed.')

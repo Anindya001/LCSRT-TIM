@@ -2,7 +2,7 @@
 
 Numerical companion to the standalone eight-page IEEE Transactions on Instrumentation and Measurement manuscript, **In Situ Response-Time Estimation of Thermocouples: Thermal Dynamics, Modal Identifiability, and Measurement Uncertainty**.
 
-The default branch contains the submission-facing numerical workflow. The archived observations and previously reported experimental fits are unchanged. The acquisition analysis uses measured relay contact settling of **5 ms nominal and 10 ms worst case**, separately from the recorded sampling intervals. A zero-delay case is an ideal reference. Additional ADC or software latency has not been independently characterised.
+The default branch contains the submission-facing numerical workflow. The archived observations and previously reported experimental fits are unchanged. The authors' corrected specimen identification is 2 mm outer diameter in air and water and 1.5 mm in sodium; the campaigns do not constitute a controlled comparison of fluid alone. The 2-mm FEM model is a reference, not a calibrated model of the sodium specimen. The acquisition analysis uses measured relay contact settling of **5 ms nominal and 10 ms worst case**, separately from the recorded sampling intervals. A zero-delay case is an ideal reference. Additional ADC or software latency has not been independently characterised.
 
 ## Reproduction
 

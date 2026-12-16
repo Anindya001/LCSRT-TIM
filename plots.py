@@ -65,7 +65,7 @@ for j,(key,label) in enumerate([('slow',r'$\tau_s$'),('fast',r'$\tau_f$'),('t63'
 a.set(xscale='log',yscale='log',xlabel=r'Conductance ratio $\eta$',ylabel=r'Time relative to $\tau_0$');a.legend()
 save('02c')
 # Fig. 3: actual sampling grids and water likelihood profiles.
-a,b=panels(['Detection thresholds on sodium grids','Slow-pole profiles in water'],2.55)
+a,b=panels(['Detection thresholds on sodium grids','Slow time-constant profiles'],2.55)
 S=read('submission/record_threshold_summary')
 S=S[S.beta.between(.02,.25)]
 BETA=[.02,.05,.1,.25]
@@ -123,7 +123,7 @@ for j,v in enumerate(rpm):
     z=w[w.rpm==v].tau_s.values*1000
     b.scatter(j+np.linspace(-.15,.15,len(z))*(len(z)>1),z,color=B,s=10)
     b.hlines(np.median(z),j-.33,j+.33,color=R,lw=1.8)
-b.set(xticks=range(len(rpm)),xticklabels=[str(int(v)) for v in rpm],xlabel='Impeller speed (rpm)',ylabel='Effective decay (ms)',ylim=(230,835),xlim=(-.6,9.6))
+b.set(xticks=range(len(rpm)),xticklabels=[str(int(v)) for v in rpm],xlabel='Impeller speed (rpm)',ylabel='Effective cooling time (ms)',ylim=(230,835),xlim=(-.6,9.6))
 b.tick_params(axis='x',labelsize=7.6,labelrotation=48,pad=1)
 b.legend(handles=[Line2D([],[],color=B,marker='o',ls='',label='Record'),Line2D([],[],color=R,lw=1.8,label='Median')],loc='upper right')
 for j,(k,z) in enumerate(rom.groupby('chi')):
@@ -154,12 +154,12 @@ for ax in [b,c]:
         ax.vlines(ix,z.ci_lo_s*1000,z.ci_hi_s*1000,color=cols[j],lw=1)
         for yy in (z.ci_lo_s,z.ci_hi_s):ax.plot(ix,yy*1000,'_',color=cols[j],ms=5)
         points(ax,ix,z.tau_s*1000,j,f'{k:.0f} °C',mec='white',mew=.3,ms=4.7)
-    ax.set_ylabel('Effective decay (ms)')
+    ax.set_ylabel('Effective cooling time (ms)')
 b.set(xticks=range(5),xticklabels=[0,3,4,5,6],xlabel='Nominal velocity (m/s)',ylim=(216,284),xlim=(-.55,4.57))
 b.legend(ncol=2,loc='upper center',handlelength=.9)
 c.set(xticks=[0,1],xticklabels=['250','350'],xlabel='Temperature (°C)',ylim=(90,405),xlim=(-.58,1.58))
 save(6)
-e,a,b=panels(['Electrical decay','External crossing','Air fit sensitivity'],2.35,[1,1,.97])
+e,a,b=panels(['Cooling time constant','Reconstructed response time','Air fit sensitivity'],2.35,[1,1,.97])
 for j,(k,z) in enumerate(read('effective_decay_uncertainty').groupby('medium')):
     e.scatter(z.conditional_width_ms,z.scenario_width_ms,marker=marks[j],s=15,ec=[G,R][j],lw=.8,fc='white',label=f'{k} ({len(z)})')
 e.plot([4,1000],[4,1000],'--',color=N,lw=.8)

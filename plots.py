@@ -87,8 +87,8 @@ ref(b,3.84146);note(b,26,4.3,'3.84',N,'right')
 b.set(xscale='log',xlim=(.24,40),ylim=(0,20),xlabel='Assumed slow time constant (s)',ylabel='Profile LR statistic')
 b.set_xticks([.3,1,3,10,30],['0.3','1','3','10','30']);b.xaxis.set_minor_locator(NullLocator());b.legend(fontsize=7)
 save(3)
-# Fig. 4: air.
-a,b,c=panels(['Air at 250 °C','Reconstructed response','Difference from plunge'],2.4)
+# Fig. 4: air. Both independent plunge directions are shown.
+a,b,c=panels(['Air at 250 °C','External-response comparison','Signed relative differences'],2.4)
 raw=read('air_250')
 for j,label in enumerate(['LCSR','Plunge','Reverse plunge']):
     z=raw[raw.protocol==label]
@@ -96,15 +96,16 @@ for j,label in enumerate(['LCSR','Plunge','Reverse plunge']):
 q=1-np.exp(-1)
 ref(a,q);note(a,146,.69,'63.2%',N)
 a.set(xlabel='Time (s)',ylabel='Normalised change',xlim=(-4,248),ylim=(-.045,1.08));a.legend(loc='lower right',fontsize=7.8)
-for j,k,l in [(2,'plunge_median','Forward plunge'),(1,'one','One mode'),(0,'exact','Two modes')]:
-    series(b,x,air[k],j,l)
-    if j!=2:
-        diff=100*(air[k]/air.plunge_median-1)
-        points(c,x+(j-.5)*14,diff,j,l,ms=3.5)
-        c.vlines(x+(j-.5)*14,0,diff,color=cols[j],lw=1.1)
-for ax in (b,):ax.set(ylabel='Median time (s)',ylim=(0,90),yticks=[0,20,40,60,80])
-ref(c);c.set(ylabel='Signed difference (%)',ylim=(-54,48))
-for ax in (b,c):ticktemp(ax,x[::2]);ax.set_xlim(126,574);ax.legend(loc='upper right',fontsize=7.7,handlelength=1.4)
+reverse=read('air_crossings').query("protocol=='Reverse plunge' and campaign=='Base workbook'").groupby('T').crossing_s.median().reindex(x).to_numpy()
+for vals,col,ls,label in [(air.plunge_median,G,'--','Forward plunge'),(reverse,N,':','Reverse plunge'),(air.one,R,'--','One mode'),(air.exact,B,'-','Two modes')]:
+    b.plot(x,vals,marker='s',ms=3,color=col,ls=ls,label=label)
+for key,col,label in [('one',R,'One'),('exact',B,'Two')]:
+    for reference,ls,direction in [(air.plunge_median,'-','F'),(reverse,'--','R')]:
+        c.plot(x,100*(air[key]/reference-1),marker='s',ms=3,color=col,ls=ls,label=f'{label} / {direction}')
+b.set(ylabel='Median time (s)',ylim=(0,90),yticks=[0,20,40,60,80])
+ref(c);c.set(ylabel='Signed difference (%)',ylim=(-60,100))
+for ax in (b,c):
+    ticktemp(ax,x[::2]);ax.set_xlim(126,574);ax.legend(loc='upper right',fontsize=7.2,handlelength=1.4,ncol=2)
 save(4)
 
 # Fig. 5: water cooling trend and experimental two-node consistency test.

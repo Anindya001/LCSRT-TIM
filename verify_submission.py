@@ -100,4 +100,11 @@ f=read('flow_tests');z=f[(f.v_min==0)&(f.v_max==7)&(f.temperature=='common')]
 h=z[z.fit=='ms'].iloc[0]
 check('7-to-0 m/s contrast and nominal interval',[-h.change_ms,-h.hi95,-h.lo95],[50.9,-5.8,107.6],.05)
 check('7-to-0 m/s drift contrast',-z[z.fit=='drift'].iloc[0].change_ms,-7.45,.005)
+from validation.structural_bounds import crossing, tolerance_ratio
+check('Structural 5% ratio limits',[tolerance_ratio(.05,m) for m in (1,2,3)],
+      [.04877057556,.02469008797,.01652854618],1e-9)
+check('Structural illustrative response upper bound (ms)',250*crossing(.1,1),276.33893357,1e-6)
+check('Structural repeated-pole limits',[crossing(1.,m) for m in (1,2,3)],
+      [2.14619322062,3.25825246887,4.35199268780],1e-9)
+check('No hidden modes',crossing(.1,0),1.,1e-12)
 print(f'{count} manuscript-alignment checks passed.')

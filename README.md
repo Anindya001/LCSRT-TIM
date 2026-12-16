@@ -19,7 +19,7 @@ The workflow verifies the compressed sample archive's uncompressed SHA-256 diges
 |---|---|
 | Fig. 1(e) | `plots.py`, timing schematic; 5- and 10-ms scenarios |
 | Fig. 2(c) | `data/rom.csv`, dimensionless analytical model |
-| Fig. 3 | `validation/acquisition.py`, `data/submission/record_threshold_summary.csv`, water profile tables |
+| Fig. 3 | `validation/acquisition.py`, `data/submission/record_threshold_summary.csv`, water profile tables, `validation/structural_bounds.py` (conditional design curves) |
 | Fig. 4 | `refit.py`, `data/air_recalculated.csv`, `data/air_crossings.csv` |
 | Fig. 5 | `validation/water_rom.py`, `data/water_summary.csv`, `data/reconstruction.csv` |
 | Fig. 6 | `data/fits.csv`, `data/flow_tests.csv`, `data/effective_decay_uncertainty.csv` |

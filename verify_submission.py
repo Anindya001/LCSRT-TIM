@@ -1,4 +1,4 @@
-"""Checks for the current standalone IEEE TIM manuscript.
+"""Checks for the current standalone manuscript.
 Run after refit.py and validation/acquisition.py. Archived uncertainty tables
 are checked, not represented as newly regenerated Monte Carlo ensembles.
 """
@@ -111,4 +111,32 @@ check('Structural illustrative response upper bound (ms)',250*crossing(.1,1),276
 check('Structural repeated-pole limits',[crossing(1.,m) for m in (1,2,3)],
       [2.14619322062,3.25825246887,4.35199268780],1e-9)
 check('No hidden modes',crossing(.1,0),1.,1e-12)
+# Baseline-drift estimates at 7 m/s, quoted with Fig. 6(c).
+fs=read('fit_sensitivity').query("kind=='scenario' and mode=='raw' and window_s==3.5 and omit_s==0 and drift==True").set_index('run_id').tau_s
+check('Sodium 7 m/s drift estimates (ms)',1000*fs.loc[['SODIUM-165','SODIUM-171']],[253.4,234.1],.05)
+# Comparison with a baseline: Section VI-B.
+import surveillance
+q,table,*_=surveillance.analyse()
+check('Air scatter of effective constant and candidate response time (%)',[100*q['sd_eff'],100*q['sd_t63']],[4.3,10.7],.05)
+check('Scatter ratio and combinations with larger response-time scatter',[q['ratio'],q['groups_t63_larger'],q['groups']],[2.5,15,15],.05)
+check('Scatter ratio bootstrap interval',surveillance.ratio_interval(),[1.8,3.6],.05)
+check('Between-campaign SD (%) and F ratio',[100*q['sd_between'],q['F']],[4.4,6.6],.05)
+check('Alarm limits (%)',table.alarm_limit_pct,[8.7,15.3,14.5],.05)
+check('Increase detected with 90% power (%)',table.detected_90pct_power_pct,[16.0,28.2,26.8],.05)
+check('Later air tests and alarms',[q['later'],q['alarms_within'],q['alarms_between']],[55,16,3])
+check('Water alarm limit for two reference tests (%)',q['water_limit'],15.5,.05)
+wv=surveillance.analyse()[4]
+check('Water alarms up to 180 rpm and above',[wv[wv.rpm<=180].alarm.sum(),(wv.rpm<=180).sum(),wv[wv.rpm>180].alarm.sum(),(wv.rpm>180).sum()],[16,16,1,6])
+check('Median water increase at 180 rpm (%)',100*np.expm1(wv[wv.rpm==180].change.median()),22.9,.05)
+# Uncertainty budget: Table I and Section VI-A.
+import uncertainty_budget
+b,alt,noise,bounds=uncertainty_budget.analyse(); b=b.set_index('quantity').to_numpy()
+check('Budget: repeatability (%)',b[:,0],[4.3,10.7,6.7,2.6],.06)
+check('Budget: between campaigns in air (%)',b[:2,1],[4.4,14.1],.06)
+check('Budget: choice of fit (%)',b[:,2],[5.8,4.2,17.3,3.0],.06)
+check('Budget: combined (%)',b[:,3],[8.4,18.2,18.5,4.0],.06)
+check('Budget: expanded, k=2 (%)',b[:,4],[17,36,37,8],.5)
+check('Air: median change of the effective constant, AR(1) and drift (%)',[alt['tau1']['AR1'],alt['tau1']['drift']],[-15.0,-12.6],.06)
+check('Noise within one record, water and sodium (%)',[noise['water'],noise['sodium']],[5.0,1.4],.06)
+check('Rectangular standard uncertainty of t63/tau_s',[bounds[.1],bounds[1]],[.030,.33],.001)
 print(f'{count} manuscript-alignment checks passed.')

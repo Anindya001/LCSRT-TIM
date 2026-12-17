@@ -1,0 +1,5 @@
+quantity,repeatability,between_campaigns,fit_model,combined,expanded_k2
+"Air, effective constant",4.34391,4.38527,5.7485,8.43477,16.8695
+"Air, candidate response time",10.7472,14.0523,4.20248,18.1833,36.3666
+"Water, effective constant",6.70127,,17.2911,18.5443,37.0886
+"Sodium, effective constant",2.63064,,2.99173,3.9838,7.9676

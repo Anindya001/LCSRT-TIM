@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use these data or this code, please cite the repository and the associated paper."
+title: "In Situ Response-Time Estimation of Thermocouples: data and reproduction code"
+type: software
+repository-code: "https://github.com/Anindya001/LCSRT-TIM"
+authors:
+  - {family-names: Pradeep Kumar, given-names: Uppara}
+  - {family-names: Bhattacharyya, given-names: Anindya}
+  - {family-names: Behera, given-names: Rajendra Prasad}
+  - {family-names: Hemanth Rao, given-names: E.}
+  - {family-names: Avinash, given-names: Ch.S.S.S.}
